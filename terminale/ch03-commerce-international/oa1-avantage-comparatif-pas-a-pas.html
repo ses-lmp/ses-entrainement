@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avantage comparatif : le raisonnement pas à pas</title>
+<meta name="chapitre" content="Chapitre 3 : Quels sont les fondements du commerce international et de l'internationalisation de la production ?">
+<meta name="description" content="L'exemple de Ricardo (drap et vin, Angleterre et Portugal) : calculer les coûts d'opportunité, trouver l'avantage comparatif et vérifier que les deux pays gagnent à l'échange.">
+<style>
+  :root{
+    --bleu:#1F4E79; --bleu2:#2E75B6; --bleufond:#DDEBF7;
+    --vert:#375623; --vertfond:#E2EFDA; --rouge:#C00000; --rougefond:#FBE4E1;
+    --jaune:#FFF2CC; --gris:#F2F2F2; --bord:#BFBFBF;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;margin:0;padding:16px;background:#fafbfc;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{color:var(--bleu);font-size:21px;margin:0 0 4px}
+  .sub{color:#555;font-size:14px;margin:0 0 14px}
+  .card{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:16px;margin-bottom:14px}
+  table.data{border-collapse:collapse;width:100%;margin:2px 0}
+  table.data th,table.data td{border:1px solid var(--bord);padding:8px;text-align:center;font-size:14px}
+  table.data th{background:#D9E2F3;color:var(--bleu)}
+  table.data td.lbl,table.data th.lbl{text-align:left;font-weight:bold;color:var(--bleu);background:#fff}
+  .steptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .stepno{font-size:13px;color:#666;font-weight:bold}
+  .score{font-size:13px;font-weight:bold;color:var(--vert);background:var(--vertfond);border:1px solid #A9D08E;border-radius:14px;padding:3px 10px}
+  h2{color:var(--bleu2);font-size:17px;margin:6px 0 8px}
+  .body{font-size:15px;min-height:120px}
+  .lead{font-style:italic}
+  .calc{background:var(--bleufond);border:1px solid #9DC3E6;border-radius:8px;padding:10px 12px;margin:10px 0}
+  .calc .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:15px}
+  input[type=text]{width:70px;font-family:inherit;font-size:15px;text-align:center;padding:6px;border:1px solid var(--bord);border-radius:6px}
+  .choices{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+  .choices button{flex:1;min-width:120px}
+  button{font-family:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bleu2);
+    background:#fff;color:var(--bleu);padding:9px 14px;font-size:14px;font-weight:bold}
+  button:hover{background:var(--bleufond)}
+  button.primary{background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+  button.primary:hover{background:var(--bleu)}
+  button:disabled{opacity:.45;cursor:default}
+  button.reset{border-color:var(--bord);color:#555}
+  .fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
+  .fb.ok{display:block;background:var(--vertfond);border:1px solid #A9D08E;color:var(--vert)}
+  .fb.no{display:block;background:var(--rougefond);border:1px solid var(--rouge);color:#7a0000}
+  .reveal{margin-top:10px;background:var(--gris);border-radius:8px;padding:10px 12px;font-size:14px;display:none}
+  .reveal.show{display:block}
+  .warn{background:var(--jaune);border:1px solid #FFD966;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  .hl{background:#fff3b0;padding:0 3px;border-radius:3px;font-weight:bold}
+  .retour{display:inline-block;margin-bottom:8px;color:var(--bleu2);text-decoration:none;font-size:14px}
+  .oa{background:var(--bleufond);border-left:5px solid var(--bleu);padding:8px 12px;margin:0 0 12px;font-size:14px}
+  @media(max-width:560px){.nav{flex-wrap:wrap}.nav>div{flex:1;justify-content:flex-end}}
+  footer{font-size:12px;color:#777;text-align:center;margin-top:6px}
+  @media(max-width:560px){table.data th,table.data td{padding:6px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="../../index.html">&larr; Tous les exercices</a>
+  <h1>Avantage comparatif : le raisonnement pas à pas</h1>
+  <div class="oa">Objectif d'apprentissage : comprendre le rôle des dotations factorielles et technologiques (avantages comparatifs) dans les échanges commerciaux et la spécialisation internationale.</div>
+  <p class="sub">L'exemple de Ricardo : le drap et le vin, en Angleterre et au Portugal. Le Portugal est plus productif dans les deux productions… et pourtant les deux pays gagnent à échanger. Suivons le raisonnement.</p>
+
+  <div class="card">
+    <table class="data">
+      <thead><tr><th class="lbl">Coût (nb de travailleurs pour 1 unité)</th><th>Portugal</th><th>Angleterre</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Drap</td><td>90</td><td>100</td></tr>
+        <tr><td class="lbl">Vin</td><td>80</td><td>120</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="steptop">
+      <span class="stepno" id="stepno"></span>
+      <span class="score" id="score">Points de contrôle : 0 / 3</span>
+    </div>
+    <div id="step"></div>
+    <div class="nav">
+      <button class="reset" onclick="restart()">&#8635; Recommencer</button>
+      <div style="display:flex;gap:10px">
+        <button id="prev" onclick="go(-1)">&larr; Précédent</button>
+        <button id="next" class="primary" onclick="go(1)">Suivant &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Outil pédagogique, SES Terminale, chapitre 3 « Commerce international », OA1. Aucune donnée n'est enregistrée.</footer>
+</div>
+
+<script>
+var answered = {opp:false, ac:false, gain:false};
+var cur = 0;
+var OK = "\u2714"; // ✔
+var NO = "\u2717"; // ✗
+
+function parseFR(v){ if(v==null) return NaN; return parseFloat(String(v).replace(',','.').trim()); }
+function near(x,t,tol){ return !isNaN(x) && Math.abs(x-t)<=tol; }
+function updateScore(){
+  var n=(answered.opp?1:0)+(answered.ac?1:0)+(answered.gain?1:0);
+  document.getElementById('score').textContent='Points de contrôle : '+n+' / 3';
+}
+
+function checkOpp(){
+  var p=parseFR(document.getElementById('oppP').value);
+  var a=parseFR(document.getElementById('oppA').value);
+  var fb=document.getElementById('fbOpp');
+  var okP=near(p,1.125,0.01), okA=near(a,0.833,0.02);
+  if(okP&&okA){
+    fb.className='fb ok';
+    fb.innerHTML=OK+' Exact. Au Portugal, 1 drap = 90 &divide; 80 = <b>1,125 vin</b> ; en Angleterre, 1 drap = 100 &divide; 120 = <b>0,83 vin</b>. L\'Angleterre sacrifie moins de vin pour produire du drap.';
+    if(!answered.opp){answered.opp=true;updateScore();}
+    document.getElementById('revOpp').classList.add('show');
+  } else {
+    fb.className='fb no';
+    fb.innerHTML=NO+' Pas encore. Rappel : le coût d\'opportunité du drap = coût du drap &divide; coût du vin. '
+      +(okP?'':'Portugal : 90 &divide; 80. ')+(okA?'':'Angleterre : 100 &divide; 120. ')+'Réessaie.';
+  }
+}
+function chooseAC(pays){
+  var fb=document.getElementById('fbAC');
+  if(pays==='ANG'){
+    fb.className='fb ok';
+    fb.innerHTML=OK+' Oui : l\'<b>Angleterre</b> a l\'avantage comparatif dans le drap, car elle y renonce à moins de vin (0,83 &lt; 1,125).';
+    if(!answered.ac){answered.ac=true;updateScore();}
+    document.getElementById('revAC').classList.add('show');
+  } else {
+    fb.className='fb no';
+    fb.innerHTML=NO+' Non. Compare les deux sacrifices pour 1 drap : 1,125 vin au Portugal, 0,83 vin en Angleterre. C\'est celui qui <b>renonce au moins</b> qui a l\'avantage comparatif. Réessaie.';
+  }
+}
+function checkGain(){
+  var g=parseFR(document.getElementById('gain').value);
+  var fb=document.getElementById('fbGain');
+  if(near(g,10,0.001)){
+    fb.className='fb ok';
+    fb.innerHTML=OK+' Exact : le Portugal obtient par l\'échange un drap qui lui aurait coûté 90 travailleurs, contre les 80 du vin qu\'il exporte &rarr; il <b>économise 10 travailleurs</b>.';
+    if(!answered.gain){answered.gain=true;updateScore();}
+    document.getElementById('revGain').classList.add('show');
+  } else {
+    fb.className='fb no';
+    fb.innerHTML=NO+' Presque : compare le coût du drap produit sur place (90) et le coût du vin exporté en échange (80). La différence donne le nombre de travailleurs économisés.';
+  }
+}
+
+var steps = [
+  {no:"Introduction", title:"L'intuition de départ", body:
+    '<p class="lead">Imaginez un grand chef qui, en plus de cuisiner mieux que tout le monde, lave aussi la vaisselle plus vite que son commis. Doit-il faire les deux ?</p>'+
+    '<p>Non : chaque minute passée à laver est une minute où il ne cuisine pas, et un plat rapporte bien plus qu\'une assiette propre. Le commis, lui, ne renonce presque à rien en lavant. Chacun a intérêt à ce que <b>le commis lave et le chef cuisine</b>.</p>'+
+    '<p>La bonne question n\'est donc pas « <span class="hl">qui fait le mieux ?</span> » mais « <span class="hl">qui renonce au moins ?</span> ». C\'est exactement le raisonnement de Ricardo. Appliquons-le au drap et au vin.</p>'},
+
+  {no:"Étape 1 / 6", title:"Repérer les avantages absolus", body:
+    '<p>Le Portugal produit le drap avec moins de travailleurs (90 &lt; 100) <b>et</b> le vin avec moins de travailleurs (80 &lt; 120) : il est plus productif dans les deux. Il détient les <b>deux avantages absolus</b>.</p>'+
+    '<p>Conclusion naïve : le Portugal devrait tout produire, et l\'Angleterre rien. Pourtant c\'est faux. Pourquoi ?</p>'},
+
+  {no:"Étape 2 / 6", title:"Poser la bonne question", body:
+    '<p>Les travailleurs portugais sont en <b>nombre limité</b>. En affecter 90 à une unité de drap, c\'est renoncer au vin qu\'ils auraient pu produire.</p>'+
+    '<p>La vraie question devient : <b>combien de vin faut-il sacrifier pour produire une unité de drap ?</b> Ce sacrifice est le <b>coût d\'opportunité</b>.</p>'},
+
+  {no:"Étape 3 / 6", title:"Calculer le coût d'opportunité du drap", body:
+    '<p>Le coût d\'opportunité du drap = nombre de travailleurs pour 1 drap &divide; nombre de travailleurs pour 1 vin. À toi de calculer :</p>'+
+    '<div class="calc">'+
+      '<div class="row">Au Portugal : 1 drap = 90 &divide; 80 = <input type="text" id="oppP" inputmode="decimal"> vin</div>'+
+      '<div class="row">En Angleterre : 1 drap = 100 &divide; 120 = <input type="text" id="oppA" inputmode="decimal"> vin</div>'+
+      '<button class="primary" onclick="checkOpp()">Vérifier</button>'+
+    '</div>'+
+    '<div class="fb" id="fbOpp"></div>'+
+    '<div class="reveal" id="revOpp">Autrement dit : pour fabriquer du drap, le Portugal renonce à 1,125 vin, l\'Angleterre à seulement 0,83 vin.</div>'},
+
+  {no:"Étape 4 / 6", title:"Comparer les sacrifices → l'avantage comparatif", body:
+    '<p>Pour produire 1 drap, le Portugal renonce à <b>1,125 vin</b>, l\'Angleterre à <b>0,83 vin</b> seulement.</p>'+
+    '<p><b>Qui a l\'avantage comparatif dans le drap ?</b> (celui qui renonce au moins)</p>'+
+    '<div class="choices"><button onclick="chooseAC(\'POR\')">Le Portugal</button><button onclick="chooseAC(\'ANG\')">L\'Angleterre</button></div>'+
+    '<div class="fb" id="fbAC"></div>'+
+    '<div class="reveal" id="revAC">On refait le calcul pour le vin : 1 vin coûte 80 &divide; 90 = <b>0,89 drap</b> au Portugal, contre 120 &divide; 100 = <b>1,2 drap</b> en Angleterre. Le Portugal renonce à moins : il a l\'avantage comparatif <b>dans le vin</b>.<br><br><i>À noter : le Portugal, pourtant meilleur partout, n\'a l\'avantage comparatif que dans le vin. C\'est mécanique : un pays ne peut pas renoncer au moins dans les deux productions à la fois.</i></div>'},
+
+  {no:"Étape 5 / 6", title:"Se spécialiser", body:
+    '<p>Chaque pays se concentre sur son avantage comparatif :</p>'+
+    '<p style="font-size:16px"><b>Portugal &rarr; vin</b> &nbsp;&bull;&nbsp; <b>Angleterre &rarr; drap</b></p>'+
+    '<p>Puis les deux pays échangent leurs productions.</p>'},
+
+  {no:"Étape 6 / 6", title:"Vérifier que les deux y gagnent", body:
+    '<p>Sur le marché mondial, le prix d\'échange s\'établit entre les deux « prix internes » ; prenons, comme Ricardo, <b>1 drap = 1 vin</b>.</p>'+
+    '<p>Le Portugal exporte 1 vin (produit avec 80 travailleurs) et reçoit 1 drap. Ce drap, produit chez lui, aurait exigé 90 travailleurs.</p>'+
+    '<div class="calc"><div class="row">Combien de travailleurs le Portugal économise-t-il ? <input type="text" id="gain" inputmode="numeric"> travailleurs</div>'+
+      '<button class="primary" onclick="checkGain()">Vérifier</button></div>'+
+    '<div class="fb" id="fbGain"></div>'+
+    '<div class="reveal" id="revGain">De même, l\'Angleterre exporte 1 drap (100 travailleurs) et reçoit 1 vin qui lui aurait coûté 120 travailleurs &rarr; elle <b>économise 20 travailleurs</b>. Les deux pays libèrent du travail qu\'ils peuvent consacrer à produire davantage.</div>'},
+
+  {no:"Conclusion", title:"Ce qu'il faut retenir", body:
+    '<p><b>Les deux pays gagnent à l\'échange</b>, même le pays le moins productif (l\'Angleterre). C\'est le sens de la théorie des avantages comparatifs.</p>'+
+    '<p><b>Définition. Avantage comparatif :</b> un pays dispose d\'un avantage comparatif dans la production dont le <b>coût relatif (coût d\'opportunité)</b> est le plus faible comparativement à son partenaire.</p>'+
+    '<div class="warn"><b>&#9888; Le piège à éviter.</b> On ne compare <b>pas</b> les écarts « bruts » de productivité (ici &minus;10 pour le drap, &minus;40 pour le vin). Seul le <b>coût relatif</b> donne toujours la bonne réponse.</div>'}
+];
+
+var saisies={};
+function memoriser(){ ['oppP','oppA','gain'].forEach(function(id){ var e=document.getElementById(id); if(e) saisies[id]=e.value; }); }
+function restaurer(){
+  ['oppP','oppA','gain'].forEach(function(id){ var e=document.getElementById(id); if(e&&saisies[id]!=null) e.value=saisies[id]; });
+  if(answered.opp&&document.getElementById('oppP')) checkOpp();
+  if(answered.ac&&document.getElementById('fbAC')) chooseAC('ANG');
+  if(answered.gain&&document.getElementById('gain')) checkGain();
+}
+function render(){
+  var s=steps[cur];
+  document.getElementById('stepno').textContent=s.no;
+  document.getElementById('step').innerHTML='<h2>'+s.title+'</h2><div class="body">'+s.body+'</div>';
+  document.getElementById('prev').disabled=(cur===0);
+  document.getElementById('next').disabled=(cur===steps.length-1);
+  updateScore();
+  restaurer();
+}
+function go(d){ memoriser(); cur=Math.min(steps.length-1,Math.max(0,cur+d)); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function restart(){ cur=0; answered={opp:false,ac:false,gain:false}; saisies={}; render(); }
+render();
+</script>
+</body>
+</html>
