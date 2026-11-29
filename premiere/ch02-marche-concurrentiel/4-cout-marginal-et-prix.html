@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combien produire ? Coût marginal et prix</title>
+<meta name="chapitre" content="Chapitre 2 : Comment un marché concurrentiel fonctionne-t-il ?">
+<meta name="description" content="Comme Alain : calcule le coût marginal, trouve la quantité qui maximise le profit quand le prix est donné, calcule le profit, puis vois ce qui se passe quand le prix monte. Des chiffres différents à chaque fois.">
+<style>
+  :root { --bf:#1F4E79; --b:#2E75B6; --def:#DDEBF7; --corr:#E2EFDA; --jaune:#FFF2CC; --vert:#548235; --rouge:#C00000; --rougeclair:#FBDBD7; --gris:#595959; }
+  * { box-sizing:border-box; }
+  body { font-family:Arial, Helvetica, sans-serif; margin:0; background:#f7f9fc; color:#222; font-size:16px; line-height:1.45; }
+  .wrap { max-width:820px; margin:0 auto; padding:14px; }
+  a.retour { color:var(--b); text-decoration:none; font-size:14px; }
+  h1 { color:var(--bf); font-size:22px; margin:8px 0 6px; }
+  .oa { background:var(--def); border-left:5px solid var(--bf); padding:8px 12px; margin:10px 0; font-size:14px; }
+  .carte { background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .donnees { background:#f2f2f2; }
+  .source { font-size:12px; color:var(--gris); font-style:italic; margin-top:4px; }
+  .defile { overflow-x:auto; }
+  .glisse { display:none; font-size:12px; color:var(--b); margin-top:2px; }
+  table.tab { border-collapse:collapse; margin:8px 0; background:#fff; }
+  table.tab th, table.tab td { border:1px solid #8faadc; padding:5px 8px; font-size:15px; text-align:center; white-space:nowrap; }
+  table.tab th { background:var(--b); color:#fff; }
+  table.tab th.ligne { background:var(--def); color:var(--bf); text-align:left; }
+  table.tab td input { width:58px; }
+  .q { margin:14px 0 4px; }
+  .q b.num { color:var(--bf); }
+  input[type=text] { width:90px; padding:5px; border:1px solid #999; border-radius:4px; font-size:16px; text-align:right; }
+  input.ok { background:var(--corr); border-color:var(--vert); }
+  input.ko { background:var(--rougeclair); border-color:var(--rouge); }
+  .qcm label { display:block; margin:5px 0; padding:6px 8px; border-radius:6px; cursor:pointer; border:1px solid transparent; }
+  .qcm label:hover { background:#eef4fb; }
+  .qcm label.ko { background:var(--rougeclair); border-color:var(--rouge); }
+  .qcm label.ok { background:var(--corr); border-color:var(--vert); }
+  .boutons { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { font:inherit; font-size:15px; padding:9px 16px; border-radius:6px; border:none; background:var(--bf); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color:var(--bf); border:1px solid var(--b); }
+  .score { font-weight:bold; color:var(--bf); font-size:14px; }
+  .fb { margin-top:12px; padding:10px 12px; border-radius:6px; display:none; font-size:15px; }
+  .fb.bon { display:block; background:var(--corr); border:1px solid var(--vert); }
+  .fb.mauvais { display:block; background:var(--jaune); border:1px solid #BF8F00; }
+  .fb.corr { display:block; background:var(--corr); border:1px solid var(--vert); }
+  .fb ul { margin:6px 0; padding-left:20px; } .fb li { margin-bottom:6px; }
+  .graph { max-width:520px; width:100%; display:block; margin:8px auto 0; background:#fff; }
+  .rappel { background:var(--def); border:1px solid var(--b); border-radius:8px; padding:8px 12px; font-size:14px; }
+  .rappel summary { cursor:pointer; color:var(--bf); font-weight:bold; }
+  @media (max-width:520px) { .wrap { padding:10px; } .carte { padding:12px; } table.tab th, table.tab td { padding:4px 5px; font-size:13px; } table.tab td input { width:46px; font-size:14px; } input[type=text] { width:70px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="../../index.html">&larr; Tous les exercices</a>
+  <h1>Combien produire ? Coût marginal et prix</h1>
+  <div class="oa"><b>Objectif d'apprentissage :</b> Savoir déduire la courbe d'offre de la maximisation du profit par le producteur et comprendre qu'en situation de coût marginal croissant, le producteur produit la quantité qui permet d'égaliser le coût marginal et le prix ; savoir l'illustrer par des exemples.</div>
+
+  <div class="carte donnees">
+    <div id="contexte"></div>
+    <div class="defile" id="zoneTab"><table class="tab" id="tab"></table></div>
+    <div class="glisse" id="glisse">&harr; Fais glisser le tableau pour voir toutes les colonnes.</div>
+    <div class="source">Données fictives, tirées au hasard pour l'entraînement.</div>
+  </div>
+
+  <div class="carte">
+    <div class="q"><b class="num">1.</b> Complète la ligne « Coût marginal » du tableau : le coût de chaque unité supplémentaire (en euros).</div>
+    <div class="q"><b class="num">2.</b> Le prix de marché est de <b id="p1"></b>. Le producteur est preneur de prix. Quelle quantité a-t-il intérêt à produire ?
+      <input type="text" id="r2" autocomplete="off" inputmode="numeric"> <span class="u"></span></div>
+    <div class="q"><b class="num">3.</b> Calcule son profit à ce niveau de production (recette totale − coût total) : <input type="text" id="r3" autocomplete="off" inputmode="decimal"> €</div>
+    <div class="q"><b class="num">4.</b> Le prix de marché passe à <b id="p2"></b>. Quelle quantité a-t-il maintenant intérêt à produire ?
+      <input type="text" id="r4" autocomplete="off" inputmode="numeric"> <span class="u"></span></div>
+    <div class="q"><b class="num">5.</b> Que t'apprennent les questions 2 et 4 ?</div>
+    <div class="qcm" id="qcm"></div>
+
+    <div class="boutons">
+      <button onclick="verifier()">Vérifier</button>
+      <button class="sec" onclick="nouvelExo()">Nouvel exercice</button>
+      <span class="score" id="score"></span>
+    </div>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <details class="rappel"><summary>Rappel du cours</summary>
+    <p><b>Coût marginal (Cm) :</b> le coût de la dernière unité produite, c'est-à-dire l'augmentation du coût total quand on produit une unité de plus. Cm = CT de cette quantité − CT de la quantité précédente.<br>
+    <b>Pourquoi il augmente :</b> à court terme, certains facteurs sont fixes ; la productivité marginale finit par diminuer (rendements décroissants), donc chaque unité supplémentaire coûte plus cher.<br>
+    <b>La règle :</b> le producteur preneur de prix augmente sa production tant qu'une unité supplémentaire lui rapporte (le prix) au moins autant qu'elle lui coûte (le coût marginal). Il s'arrête quand le coût marginal atteint le prix : c'est la règle « Cm = prix ».<br>
+    <b>Profit :</b> recette totale (prix × quantité) − coût total.</p>
+  </details>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const CONTEXTES = [
+  { txt: "Un producteur d'ail rose vend sa récolte en caisses. Voici ses coûts selon le nombre de caisses produites par jour.", unite: 'caisses', u1: 'caisse' },
+  { txt: 'Une maraîchère vend des fraises en cagettes. Voici ses coûts selon le nombre de cagettes produites par jour.', unite: 'cagettes', u1: 'cagette' },
+  { txt: 'Un apiculteur vend son miel en cartons de pots. Voici ses coûts selon le nombre de cartons produits par semaine.', unite: 'cartons', u1: 'carton' },
+  { txt: 'Un viticulteur vend son raisin de table en cageots. Voici ses coûts selon le nombre de cageots produits par jour.', unite: 'cageots', u1: 'cageot' },
+];
+const NQ = 8;
+let ex = null, essaye = false, reussi = false, vu = false, reussites = 0, tentatives = 0;
+function alea(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function choisir(t) { return t[Math.floor(Math.random() * t.length)]; }
+function fmt(x) { const s = Number.isInteger(x) ? String(x) : x.toFixed(2); return s.replace('.', ','); }
+function lire(s) {
+  if (!s) return NaN;
+  return parseFloat(s.replace(/[−–]/g, '-').replace(/[€\s  ]/g, '').replace(/[a-zé]+/gi, '').replace(',', '.'));
+}
+// prix compris strictement entre Cm(q) et Cm(q+1), arrondi au demi-euro
+function prixEntre(cm, q) {
+  const a = cm[q], b = cm[q + 1];
+  const cands = [];
+  for (let p = Math.ceil(a * 2) / 2; p < b; p += 0.5) if (p > a) cands.push(p);
+  return cands.length ? choisir(cands) : null;
+}
+
+function nouvelExo() {
+  essaye = false; reussi = false; vu = false; ex = null;
+  const c = choisir(CONTEXTES);
+  for (let t = 0; t < 200; t++) {
+    const CF = alea(4, 12) * 5;                 // coût fixe : 20 à 60 €
+    const cm = [null]; let v = alea(3, 6), pas = alea(1, 2);
+    for (let q = 1; q <= NQ; q++) { cm.push(v); v += pas; pas += alea(0, 2); }   // coût marginal croissant
+    const ct = [CF]; for (let q = 1; q <= NQ; q++) ct.push(ct[q - 1] + cm[q]);
+    const q1 = alea(3, 5), q2 = q1 + alea(1, 2);
+    const p1 = prixEntre(cm, q1), p2 = prixEntre(cm, q2);
+    if (p1 === null || p2 === null || p2 <= p1) continue;
+    const profit = p1 * q1 - ct[q1];
+    if (profit <= 0) continue;                   // on garde des situations à profit positif
+    ex = { c, CF, cm, ct, q1, q2, p1, p2, profit };
+    break;
+  }
+  if (!ex) return nouvelExo();
+  const e = ex;
+  $('contexte').innerHTML = `<b>${e.c.txt}</b>`;
+  let h = `<tr><th class="ligne">Quantité (${e.c.unite})</th>` + e.ct.map((_, q) => `<th>${q}</th>`).join('') + '</tr>';
+  h += `<tr><th class="ligne">Coût total (€)</th>` + e.ct.map(v => `<td>${fmt(v)}</td>`).join('') + '</tr>';
+  h += `<tr><th class="ligne">Coût marginal (€)</th><td>–</td>` + e.cm.slice(1).map((_, i) => `<td><input type="text" id="cm${i + 1}" autocomplete="off" inputmode="decimal"></td>`).join('') + '</tr>';
+  $('tab').innerHTML = h;
+  document.querySelectorAll('.u').forEach(s => s.textContent = e.c.unite);
+  $('p1').textContent = `${fmt(e.p1)} € par ${e.c.u1}`;
+  $('p2').textContent = `${fmt(e.p2)} € par ${e.c.u1}`;
+  const opts = [
+    { t: "Quand le prix augmente, le producteur produit davantage : il lit la quantité offerte sur sa courbe de coût marginal. Sa courbe d'offre est croissante, comme le coût marginal.", ok: true },
+    { t: "Quand le prix augmente, le producteur produit moins, car chaque unité lui coûte plus cher.", ok: false },
+    { t: "Le producteur produit toujours la quantité où son coût total est le plus faible, quel que soit le prix.", ok: false },
+    { t: "Le producteur produit le plus possible, car chaque unité vendue rapporte le prix de marché.", ok: false },
+  ].sort(() => Math.random() - .5);
+  e.qcmOk = opts.findIndex(o => o.ok); e.qcmTxt = opts[e.qcmOk].t;
+  $('qcm').innerHTML = opts.map((o, i) => `<label><input type="radio" name="q5" value="${i}"> ${o.t}</label>`).join('');
+  ['r2', 'r3', 'r4'].forEach(id => { $(id).value = ''; $(id).className = ''; });
+  $('fb').className = 'fb'; $('fb').innerHTML = '';
+  verifDefile();
+}
+
+function marque(id, ok) { $(id).className = ok ? 'ok' : 'ko'; return ok; }
+function eg(v, c) { return !isNaN(v) && Math.abs(v - c) < 0.005; }
+
+function verifier() {
+  if (!essaye) { essaye = true; tentatives++; }
+  const e = ex; let ok = true;
+  for (let q = 1; q <= NQ; q++) ok = marque('cm' + q, eg(lire($('cm' + q).value), e.cm[q])) && ok;
+  ok = marque('r2', eg(lire($('r2').value), e.q1)) && ok;
+  ok = marque('r3', eg(lire($('r3').value), e.profit)) && ok;
+  ok = marque('r4', eg(lire($('r4').value), e.q2)) && ok;
+  const c = document.querySelector('input[name="q5"]:checked');
+  const ok5 = c && +c.value === e.qcmOk;
+  document.querySelectorAll('.qcm label').forEach(l => l.className = '');
+  if (c) c.parentElement.className = ok5 ? 'ok' : 'ko';
+  ok = ok && ok5;
+  const fb = $('fb');
+  if (ok) {
+    if (!reussi && !vu) { reussi = true; reussites++; }
+    fb.className = 'fb bon';
+    fb.innerHTML = '<b>Bravo, tout est juste !</b> ' + (vu ? '(Réussite après la correction : elle ne compte pas dans le score.)' : '') + graphique();
+  } else {
+    const nCm = [...Array(NQ)].filter((_, i) => $('cm' + (i + 1)).className === 'ko').length;
+    const autres = ['r2', 'r3', 'r4'].filter(id => $(id).className === 'ko').length + (ok5 ? 0 : 1);
+    let aide = '';
+    if (nCm) aide = ' Pour le coût marginal : soustrais le coût total de la quantité précédente.';
+    else if ($('r2').className === 'ko' || $('r4').className === 'ko') aide = ' Compare, unité par unité, le coût marginal et le prix : jusqu\'où une unité de plus rapporte-t-elle plus qu\'elle ne coûte ?';
+    fb.className = 'fb mauvais';
+    fb.innerHTML = `<b>Pas encore.</b> ${nCm ? nCm + ' coût(s) marginal(aux) faux' : ''}${nCm && autres ? ' et ' : ''}${autres ? autres + ' réponse(s) à revoir' : ''}.${aide} Corrige puis clique de nouveau sur « Vérifier », ou consulte la correction.<div class="boutons"><button class="sec" onclick="voirCorrection()">Voir la correction</button></div>`;
+  }
+  $('score').textContent = `Exercices réussis sans voir la correction : ${reussites} sur ${tentatives}`;
+}
+
+function voirCorrection() {
+  vu = true;
+  const e = ex, U = e.c.unite;
+  const lignesCm = e.cm.slice(1).map((v, i) => `${fmt(e.ct[i + 1])} − ${fmt(e.ct[i])} = <b>${fmt(v)}</b>`).join(' ; ');
+  const regle = (p, q) => `Avec un prix de ${fmt(p)} €, la ${q}<sup>e</sup> unité coûte ${fmt(e.cm[q])} € et rapporte ${fmt(p)} € : elle augmente le profit, il faut la produire. La ${q + 1}<sup>e</sup> coûterait ${fmt(e.cm[q + 1])} €, plus que le prix : elle ferait baisser le profit. Il produit donc <b>${q} ${U}</b>, la quantité où le coût marginal rejoint le prix sans le dépasser.`;
+  $('fb').className = 'fb corr';
+  $('fb').innerHTML = `<b>Correction</b><ul>
+    <li><b>1.</b> Cm = CT de la quantité − CT de la quantité précédente : ${lignesCm}. Le coût marginal augmente à chaque unité : rendements décroissants.</li>
+    <li><b>2.</b> ${regle(e.p1, e.q1)}</li>
+    <li><b>3.</b> RT = ${fmt(e.p1)} × ${e.q1} = ${fmt(e.p1 * e.q1)} € ; CT = ${fmt(e.ct[e.q1])} € ; profit = ${fmt(e.p1 * e.q1)} − ${fmt(e.ct[e.q1])} = <b>${fmt(e.profit)} €</b>.</li>
+    <li><b>4.</b> ${regle(e.p2, e.q2)} Le prix a monté, la quantité offerte aussi.</li>
+    <li><b>5.</b> ${e.qcmTxt}</li></ul>` + graphique();
+}
+
+// Courbe de coût marginal en escalier + droites de prix
+function graphique() {
+  const e = ex, W = 520, H = 300, g = 48, d = 16, h = 16, bas = 44;
+  const ymax = Math.ceil(Math.max(e.cm[NQ], e.p2) * 1.1);
+  const X = q => g + q / NQ * (W - g - d), Y = v => H - bas - v / ymax * (H - bas - h);
+  let s = `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Coût marginal et prix">`;
+  const pasY = ymax > 40 ? 10 : 5;
+  for (let v = 0; v <= ymax; v += pasY) s += `<line x1="${g}" x2="${W - d}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${g - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end">${v}</text>`;
+  for (let q = 0; q <= NQ; q++) s += `<text x="${X(q)}" y="${H - bas + 15}" font-size="11" text-anchor="middle">${q}</text>`;
+  s += `<line x1="${g}" y1="${h}" x2="${g}" y2="${H - bas}" stroke="#333"/><line x1="${g}" y1="${H - bas}" x2="${W - d}" y2="${H - bas}" stroke="#333"/>`;
+  s += `<text x="${(g + W - d) / 2}" y="${H - 8}" font-size="12" text-anchor="middle">Quantité (${e.c.unite})</text>`;
+  s += `<text x="12" y="${(H - bas + h) / 2}" font-size="12" text-anchor="middle" transform="rotate(-90 12 ${(H - bas + h) / 2})">Euros</text>`;
+  for (let q = 1; q <= NQ; q++) s += `<rect x="${X(q - 1) + 2}" y="${Y(e.cm[q])}" width="${X(q) - X(q - 1) - 4}" height="${H - bas - Y(e.cm[q])}" fill="${q <= e.q1 ? '#9DC3E6' : q <= e.q2 ? '#C9DDF0' : '#EAEAEA'}"/>`;
+  s += `<text x="${X(NQ) - 4}" y="${Y(e.cm[NQ]) - 6}" font-size="12" font-weight="bold" fill="#1F4E79" text-anchor="end">Coût marginal de chaque unité</text>`;
+  [[e.p1, '#C0392B', 'Prix ' + fmt(e.p1) + ' €'], [e.p2, '#BF8F00', 'Prix ' + fmt(e.p2) + ' €']].forEach(([p, col, lab]) => {
+    s += `<line x1="${g}" x2="${W - d}" y1="${Y(p)}" y2="${Y(p)}" stroke="${col}" stroke-width="2.5" stroke-dasharray="7 4"/><text x="${g + 6}" y="${Y(p) - 5}" font-size="12" font-weight="bold" fill="${col}">${lab}</text>`;
+  });
+  return s + `</svg><div class="source" style="text-align:center">Barres foncées : unités produites au premier prix. Barres claires : unités ajoutées quand le prix monte. Chaque unité est produite tant que sa barre reste sous la droite de prix.</div>`;
+}
+function verifDefile() { const z = $('zoneTab'); $('glisse').style.display = z.scrollWidth > z.clientWidth + 2 ? 'block' : 'none'; }
+window.addEventListener('resize', verifDefile);
+nouvelExo();
+</script>
+</body>
+</html>

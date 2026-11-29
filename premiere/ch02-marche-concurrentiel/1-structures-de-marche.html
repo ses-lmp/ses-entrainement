@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quelle structure de marché ?</title>
+<meta name="chapitre" content="Chapitre 2 : Comment un marché concurrentiel fonctionne-t-il ?">
+<meta name="description" content="Pour chaque marché, regarde le nombre de vendeurs et le produit, puis choisis : concurrence, concurrence monopolistique, oligopole ou monopole. Une nouvelle série à chaque fois.">
+<style>
+  :root { --bf:#1F4E79; --b:#2E75B6; --def:#DDEBF7; --corr:#E2EFDA; --jaune:#FFF2CC; --vert:#548235; --rouge:#C00000; --gris:#595959; }
+  * { box-sizing:border-box; }
+  body { font-family:Arial, Helvetica, sans-serif; margin:0; background:#f7f9fc; color:#222; font-size:16px; line-height:1.4; }
+  .wrap { max-width:820px; margin:0 auto; padding:14px; }
+  a.retour { color:var(--b); text-decoration:none; font-size:14px; }
+  h1 { color:var(--bf); font-size:22px; margin:8px 0 6px; }
+  .oa { background:var(--def); border-left:5px solid var(--bf); padding:8px 12px; margin:10px 0; font-size:14px; }
+  .consigne { font-size:14px; color:#333; margin:6px 0 12px; }
+  .carteq { background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:18px; text-align:center; }
+  .prog { font-size:13px; color:var(--gris); }
+  .barreprog { height:6px; background:#e3e9f1; border-radius:3px; margin:6px 0 14px; overflow:hidden; }
+  .barreprog div { height:100%; background:var(--b); width:0; transition:width .2s; }
+  .etiq { font-size:22px; font-weight:bold; color:var(--bf); margin:4px 0 10px; }
+  .criteres { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:0 0 16px; }
+  .critere { background:#f2f2f2; border:1px solid #d0d0d0; border-radius:8px; padding:8px 12px; font-size:14px; min-width:220px; }
+  .critere span { display:block; font-size:12px; color:var(--gris); text-transform:uppercase; letter-spacing:.03em; }
+  .critere b { color:#222; }
+  .choix { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+  @media (max-width:640px) { .choix { grid-template-columns:repeat(2, 1fr); } .etiq { font-size:19px; } .critere { min-width:0; flex:1 1 100%; } }
+  .choix button { border:2px solid var(--bf); border-radius:10px; padding:12px 6px; cursor:pointer; font:inherit; font-size:14px; font-weight:bold; background:#fff; color:var(--bf); min-height:56px; }
+  .choix button:hover:not(:disabled) { background:var(--def); }
+  .choix button:disabled { opacity:.3; cursor:default; }
+  .choix button.bon { background:var(--corr); border-color:var(--vert); color:#2d4a1c; opacity:1; }
+  .msg { margin:14px 0 0; padding:10px 12px; border-radius:6px; font-size:15px; text-align:left; display:none; }
+  .msg.info { display:block; background:var(--jaune); border:1px solid #BF8F00; }
+  .msg.bravo { display:block; background:var(--corr); border:1px solid var(--vert); }
+  .actions { display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+  .actions button { font:inherit; font-size:15px; padding:8px 14px; border-radius:6px; border:1px solid var(--b); background:#fff; color:var(--bf); cursor:pointer; }
+  .actions button.primaire { background:var(--b); color:#fff; }
+  .bilan { background:#fff; border:1px solid #cfd8e3; border-radius:10px; padding:18px; display:none; }
+  .bilan h2 { color:var(--bf); margin:0 0 8px; font-size:20px; }
+  .bilan ul { padding-left:20px; } .bilan li { margin-bottom:8px; font-size:14px; }
+  .rappel { background:var(--def); border:1px solid var(--b); border-radius:8px; padding:8px 12px; margin-top:14px; font-size:14px; }
+  .rappel summary { cursor:pointer; color:var(--bf); font-weight:bold; }
+  .defile { overflow-x:auto; }
+  .rappel table { border-collapse:collapse; width:100%; min-width:520px; margin-top:8px; background:#fff; }
+  .rappel th, .rappel td { border:1px solid #9dc3e6; padding:5px 7px; font-size:13px; text-align:left; }
+  .rappel th { background:var(--b); color:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="../../index.html">&larr; Tous les exercices</a>
+  <h1>Quelle structure de marché ?</h1>
+  <div class="oa"><b>Objectif d'apprentissage :</b> Savoir que le marché est une institution et savoir distinguer les marchés selon leur degré de concurrence (de la concurrence parfaite au monopole).</div>
+  <p class="consigne">Pour chaque marché, regarde les deux critères : le nombre de vendeurs et la nature du produit. Choisis ensuite la structure de marché. Si tu te trompes, tu peux réessayer ou voir la réponse. Seules les bonnes réponses du premier coup comptent dans le score.</p>
+
+  <div class="carteq" id="jeu">
+    <div class="prog" id="prog"></div>
+    <div class="barreprog"><div id="barre"></div></div>
+    <div class="etiq" id="etiq"></div>
+    <div class="criteres">
+      <div class="critere"><span>Nombre de vendeurs</span><b id="vend"></b></div>
+      <div class="critere"><span>Produit</span><b id="prod"></b></div>
+    </div>
+    <div class="choix" id="choix"></div>
+    <div class="msg" id="msg"></div>
+    <div class="actions">
+      <button id="voir">Voir la réponse</button>
+      <button class="primaire" id="suiv" hidden>Marché suivant</button>
+    </div>
+  </div>
+
+  <div class="bilan" id="bilan">
+    <h2 id="bscore"></h2>
+    <p id="bmsg"></p>
+    <div id="berreurs"></div>
+    <div class="actions"><button class="primaire" id="rejouer">Nouvelle série</button></div>
+  </div>
+
+  <details class="rappel"><summary>Rappel : les quatre structures de marché</summary>
+    <div class="defile"><table>
+      <tr><th>Structure</th><th>Nombre de vendeurs</th><th>Produit</th><th>Pouvoir sur le prix</th></tr>
+      <tr><td>Concurrence (proche de la concurrence parfaite)</td><td>Très nombreux</td><td>Homogène</td><td>Aucun : les vendeurs sont preneurs de prix</td></tr>
+      <tr><td>Concurrence monopolistique</td><td>Très nombreux</td><td>Différencié</td><td>Faible, sur sa propre version du produit</td></tr>
+      <tr><td>Oligopole</td><td>Quelques-uns</td><td>Homogène ou différencié</td><td>Réel</td></tr>
+      <tr><td>Monopole</td><td>Un seul</td><td>Pas de concurrent</td><td>Fort : le vendeur est faiseur de prix</td></tr>
+    </table></div>
+    <p><b>Produit homogène :</b> identique en tous points, on ne distingue pas celui d'un vendeur de celui d'un autre.<br>
+    <b>Produit différencié :</b> il se distingue par une ou plusieurs caractéristiques (marque, design, services associés…).</p>
+  </details>
+</div>
+<script>
+const NB = 10;
+const CATS = {
+  cpp:  'Concurrence',
+  cmono: 'Concurrence monopolistique',
+  oligo: 'Oligopole',
+  mono: 'Monopole',
+};
+// [marché, vendeurs, produit, bonne réponse, justification]
+const MARCHES = [
+  ["L'ail rose de Lautrec", 'Très nombreux producteurs', "Homogène : un kilo d'ail d'un calibre donné est interchangeable", 'cpp',
+   "Très nombreux vendeurs et produit homogène : aucun producteur ne peut se démarquer, chacun subit le prix du marché. On est proche de la concurrence parfaite."],
+  ['Le blé sur le marché mondial', 'Très nombreux producteurs', 'Homogène : une tonne de blé de même qualité est interchangeable', 'cpp',
+   "Très nombreux vendeurs et produit homogène : chaque producteur est preneur de prix. C'est un exemple classique de marché proche de la concurrence parfaite."],
+  ['Les pommes de terre vendues en gros', 'Très nombreux producteurs', 'Homogène : une pomme de terre d\'une variété et d\'un calibre donnés ressemble à une autre', 'cpp',
+   "Très nombreux vendeurs et produit homogène : personne ne peut fixer son prix, on est proche de la concurrence parfaite."],
+  ['Les actions d\'une grande entreprise cotée en Bourse', 'Très nombreux vendeurs (les actionnaires qui vendent)', 'Homogène : une action est identique à une autre action de la même entreprise', 'cpp',
+   "Très nombreux vendeurs et acheteurs, produit homogène : aucun vendeur ne peut imposer son prix, il est fixé par la confrontation de l'offre et de la demande."],
+  ['Le lait vendu par les éleveurs aux laiteries', 'Très nombreux éleveurs', 'Homogène : un litre de lait standard ressemble à un autre', 'cpp',
+   "Très nombreux vendeurs et produit homogène : chaque éleveur est preneur de prix, on est proche de la concurrence."],
+  ['Les restaurants d\'une grande ville', 'Très nombreux', 'Différencié : cuisine, décor, emplacement, accueil', 'cmono',
+   "Très nombreux vendeurs, mais produit différencié : chaque restaurant a sa propre version du produit, donc un petit pouvoir sur son prix. C'est la concurrence monopolistique."],
+  ['Les vêtements de marque', 'Très nombreux', 'Différencié : marque, image, style', 'cmono',
+   "Très nombreux vendeurs, produit différencié par la marque et l'image : chaque marque dispose d'un petit pouvoir sur son prix. C'est la concurrence monopolistique."],
+  ['Les salons de coiffure d\'une ville', 'Très nombreux', 'Différencié : savoir-faire, ambiance, emplacement', 'cmono',
+   "Très nombreux vendeurs, mais chaque salon propose un service un peu différent : concurrence monopolistique."],
+  ['Les boulangeries artisanales d\'une grande ville', 'Très nombreuses', 'Différencié : recettes, goût, qualité du pain', 'cmono',
+   "Très nombreux vendeurs, produit différencié (le pain d'une boulangerie n'est pas celui d'une autre) : concurrence monopolistique."],
+  ['Les smartphones', 'Très nombreux fabricants et modèles', 'Différencié : marque, design, fonctionnalités', 'cmono',
+   "Comme dans le cours : beaucoup de vendeurs, produit différencié par la marque et les fonctionnalités, donc un petit pouvoir de chaque marque sur sa propre version. Concurrence monopolistique."],
+  ['Les romans en librairie', 'Très nombreux éditeurs', 'Différencié : chaque livre est unique', 'cmono',
+   "Très nombreux vendeurs, chaque livre est différent des autres : concurrence monopolistique."],
+  ['La téléphonie mobile en France', 'Quelques-uns (4 opérateurs de réseau)', 'Différencié : offres, réseau, services', 'oligo',
+   "Seulement quelques vendeurs : chacun pèse lourd sur le marché et peut influencer les prix. C'est un oligopole."],
+  ['Les avions de ligne de grande capacité', 'Quelques-uns (deux grands constructeurs dominent)', 'Différencié : modèles, consommation, capacité', 'oligo',
+   "Très peu de vendeurs : c'est un oligopole. Quand il n'y a que deux vendeurs principaux, on parle aussi de duopole, qui est une forme d'oligopole."],
+  ['Les consoles de jeux vidéo de salon', 'Quelques-uns (trois grands fabricants)', 'Différencié : jeux exclusifs, puissance, marque', 'oligo',
+   "Quelques vendeurs seulement, qui surveillent mutuellement leurs prix : oligopole."],
+  ['Les systèmes d\'exploitation pour smartphones', 'Quelques-uns (deux systèmes dominent)', 'Différencié : interface, applications disponibles', 'oligo',
+   "Deux vendeurs se partagent presque tout le marché : c'est un oligopole (plus précisément un duopole)."],
+  ["La distribution de l'eau potable dans une commune", 'Un seul', "Pas de concurrent : il n'y a qu'un réseau d'eau", 'mono',
+   "Un seul vendeur : monopole. Le distributeur est faiseur de prix, mais son prix est encadré par la réglementation."],
+  ['Un nouveau médicament protégé par un brevet, sans équivalent', 'Un seul : le laboratoire qui détient le brevet', 'Pas de concurrent tant que le brevet est en vigueur', 'mono',
+   "Un seul vendeur, protégé par le brevet : c'est un monopole (de droit), limité dans le temps. Le brevet est une institution qui incite à innover."],
+  ['La recherche en ligne en France', 'Un vendeur réalise presque toutes les recherches', "Des concurrents existent, mais ils ne pèsent presque rien", 'mono',
+   "Comme dans le cours : aucune loi n'interdit la concurrence, mais un vendeur domine massivement. Le marché se rapproche d'un monopole de fait (position dominante)."],
+  ["Le transport ferroviaire de voyageurs en France jusqu'en 2020", 'Un seul opérateur', "Pas de concurrent : l'entrée sur le marché était fermée", 'mono',
+   "Un seul vendeur, protégé par la loi : monopole. Depuis l'ouverture à la concurrence, d'autres opérateurs sont entrés sur certaines lignes et le marché évolue vers l'oligopole."],
+];
+
+let serie = [], k = 0, essais = 0, vuRep = false, score = 0, erreurs = [];
+const $ = id => document.getElementById(id);
+function melanger(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function tirerSerie() {
+  // au moins deux marchés par structure, dans un ordre mélangé
+  const s = [];
+  Object.keys(CATS).forEach(c => s.push(...melanger(MARCHES.filter(m => m[3] === c)).slice(0, 2)));
+  const reste = melanger(MARCHES.filter(m => !s.includes(m)));
+  while (s.length < NB) s.push(reste.shift());
+  return melanger(s);
+}
+function nouvelleSerie() {
+  serie = tirerSerie(); k = 0; score = 0; erreurs = [];
+  $('jeu').style.display = 'block'; $('bilan').style.display = 'none'; afficher();
+}
+function afficher() {
+  const it = serie[k]; essais = 0; vuRep = false;
+  $('prog').textContent = `Marché ${k + 1} sur ${NB}`;
+  $('barre').style.width = `${(k / NB) * 100}%`;
+  $('etiq').textContent = it[0];
+  $('vend').textContent = it[1];
+  $('prod').textContent = it[2];
+  $('msg').className = 'msg'; $('suiv').hidden = true; $('voir').hidden = false;
+  const ch = $('choix'); ch.innerHTML = '';
+  Object.entries(CATS).forEach(([id, nom]) => {
+    const b = document.createElement('button'); b.dataset.cat = id; b.textContent = nom;
+    b.addEventListener('click', () => repondre(id, b));
+    ch.appendChild(b);
+  });
+}
+function message(type, txt) { const m = $('msg'); m.className = 'msg ' + type; m.textContent = txt; }
+function terminer() {
+  document.querySelectorAll('.choix button').forEach(b => { b.disabled = true; if (b.dataset.cat === serie[k][3]) b.className = 'bon'; });
+  $('voir').hidden = true; $('suiv').hidden = false; $('suiv').textContent = k === NB - 1 ? 'Voir mon bilan' : 'Marché suivant';
+  $('suiv').focus();
+}
+function indice(choix, bon) {
+  // indice sans donner la réponse : quel critère relire
+  if ((choix === 'cpp' && bon === 'cmono') || (choix === 'cmono' && bon === 'cpp')) return 'Relis le critère « Produit » : homogène ou différencié ?';
+  return 'Relis le critère « Nombre de vendeurs » : très nombreux, quelques-uns ou un seul ?';
+}
+function repondre(id, b) {
+  const it = serie[k];
+  if (id === it[3]) {
+    if (essais === 0 && !vuRep) { score++; message('bravo', 'Bravo ! ' + it[4]); }
+    else message('bravo', "C'est juste. " + it[4]);
+    terminer();
+  } else {
+    essais++; b.disabled = true;
+    if (essais === 1) erreurs.push(it);
+    message('info', `Ce n'est pas « ${CATS[id]} ». ${indice(id, it[3])} Réessaie, ou clique sur « Voir la réponse ».`);
+  }
+}
+function voir() {
+  const it = serie[k]; vuRep = true;
+  if (essais === 0) erreurs.push(it);
+  message('info', `Réponse : ${CATS[it[3]]}. ${it[4]}`);
+  terminer();
+}
+function suivant() {
+  k++;
+  if (k < NB) { afficher(); return; }
+  $('barre').style.width = '100%';
+  $('jeu').style.display = 'none'; $('bilan').style.display = 'block';
+  $('bscore').textContent = `Score : ${score} sur ${NB}`;
+  $('bmsg').textContent = score === NB ? 'Parfait, tout est juste du premier coup !'
+    : score >= 7 ? 'Bien joué. Relis les marchés ci-dessous pour consolider.'
+    : 'Relis le rappel des quatre structures en bas de page, puis refais une série.';
+  $('berreurs').innerHTML = erreurs.length ? '<b>À revoir :</b><ul>' + erreurs.map(e =>
+    `<li><b>${e[0]}</b> : ${CATS[e[3]]}. ${e[4]}</li>`).join('') + '</ul>' : '';
+}
+$('voir').addEventListener('click', voir);
+$('suiv').addEventListener('click', suivant);
+$('rejouer').addEventListener('click', nouvelleSerie);
+nouvelleSerie();
+</script>
+</body>
+</html>
