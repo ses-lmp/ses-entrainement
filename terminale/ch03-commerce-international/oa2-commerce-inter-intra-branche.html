@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trier les échanges : inter-branche ou intra-branche ?</title>
+<meta name="chapitre" content="Chapitre 3 : Quels sont les fondements du commerce international et de l'internationalisation de la production ?">
+<meta name="description" content="Classer des échanges entre pays : commerce inter-branche, intra-branche par différenciation horizontale (variété) ou verticale (gamme).">
+<style>
+  :root{
+    --bleu:#1F4E79; --bleu2:#2E75B6; --bleufond:#DDEBF7;
+    --vert:#375623; --vertfond:#E2EFDA; --rouge:#C00000; --rougefond:#FBE4E1;
+    --jaune:#FFF2CC; --gris:#F2F2F2; --bord:#BFBFBF;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;margin:0;padding:16px;background:#fafbfc;line-height:1.45}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{color:var(--bleu);font-size:21px;margin:0 0 4px}
+  .sub{color:#555;font-size:14px;margin:0 0 12px}
+  .card{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:14px;margin-bottom:14px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+  .item{background:#fff;border:1px solid var(--bleu2);border-radius:8px;padding:8px 10px;font-size:13.5px;cursor:grab;max-width:100%;position:relative}
+  .item.sel{outline:3px solid #ffcf3f;background:#fffbe6}
+  .item .verdict{font-weight:bold;margin-right:5px}
+  .item .just{display:none;font-size:12.5px;color:#444;margin-top:5px}
+  .item.show .just{display:block}
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+  .col{border:2px dashed var(--bord);border-radius:10px;padding:8px;min-height:120px;background:#fff}
+  .col.over{border-color:var(--bleu2);background:var(--bleufond)}
+  .col h3{margin:0 0 6px;font-size:13.5px;text-align:center;border-radius:6px;padding:6px}
+  .col.inter h3{background:#E7E6E6;color:#333}
+  .col.horiz h3{background:#DDEBF7;color:var(--bleu)}
+  .col.vert h3{background:#D9E2F3;color:var(--bleu)}
+  .col .drop{display:flex;flex-direction:column;gap:6px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  button{font-family:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bleu2);background:#fff;color:var(--bleu);padding:9px 14px;font-size:14px;font-weight:bold}
+  button.primary{background:var(--bleu2);color:#fff}
+  button.reset{border-color:var(--bord);color:#555}
+  .score{font-weight:bold;font-size:14px;padding:6px 12px;border-radius:14px;background:var(--vertfond);border:1px solid #A9D08E;color:var(--vert)}
+  .ok{border-color:#A9D08E !important;background:var(--vertfond) !important}
+  .no{border-color:var(--rouge) !important;background:var(--rougefond) !important}
+  .hint{font-size:12.5px;color:#666;margin-top:6px}
+  .retour{display:inline-block;margin-bottom:8px;color:var(--bleu2);text-decoration:none;font-size:14px}
+  .oa{background:var(--bleufond);border-left:5px solid var(--bleu);padding:8px 12px;margin:6px 0 12px;font-size:14px}
+  .msg{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14px;background:var(--jaune);border:1px solid #FFD966}
+  .msg:empty{display:none}
+  footer{font-size:12px;color:#777;text-align:center;margin-top:8px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="../../index.html">&larr; Tous les exercices</a>
+  <h1>Trier les échanges commerciaux</h1>
+  <div class="oa">Objectif d'apprentissage : comprendre le commerce entre pays comparables (différenciation des produits, qualité des produits, et fragmentation de la chaîne de valeur).</div>
+  <p class="sub">Glisse chaque échange dans la bonne colonne (ou, sur mobile : appuie sur un échange puis sur une colonne). Puis clique sur « Vérifier » : les erreurs s'affichent, tu peux les corriger avant de consulter la correction.</p>
+
+  <div class="card">
+    <div><b>Échanges à classer</b></div>
+    <div class="pool" id="pool"></div>
+    <p class="hint">Astuce : pour ressortir un échange d'une colonne, appuie dessus puis sur « Échanges à classer ».</p>
+  </div>
+
+  <div class="cols">
+    <div class="col inter" data-cat="inter"><h3>Commerce inter-branche<br><span style="font-weight:normal">(branches différentes)</span></h3><div class="drop" id="inter"></div></div>
+    <div class="col horiz" data-cat="horiz"><h3>Intra-branche : différenciation horizontale<br><span style="font-weight:normal">(variété, qualité comparable)</span></h3><div class="drop" id="horiz"></div></div>
+    <div class="col vert" data-cat="vert"><h3>Intra-branche : différenciation verticale<br><span style="font-weight:normal">(qualité / gamme différente)</span></h3><div class="drop" id="vert"></div></div>
+  </div>
+
+  <div class="btns">
+    <button class="primary" onclick="check()">Vérifier</button>
+    <button id="voir" onclick="voirCorrection()" style="display:none">Voir la correction</button>
+    <button class="reset" onclick="reset()">Réinitialiser</button>
+    <span class="score" id="score" style="display:none"></span>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <footer>Outil pédagogique, SES Terminale, chapitre 3 « Commerce international », OA2. Aucune donnée n'est enregistrée.</footer>
+</div>
+
+<script>
+var NOMS = {inter:'commerce inter-branche', horiz:'intra-branche, différenciation horizontale', vert:'intra-branche, différenciation verticale'};
+var ITEMS = [
+  {id:'i1', text:"La France exporte du vin ; l'Allemagne exporte des machines-outils.", cat:'inter',
+   just:"Produits de branches différentes (boissons vs biens d'équipement) : commerce inter-branche, fondé sur les avantages comparatifs."},
+  {id:'i2', text:"L'Allemagne vend des berlines haut de gamme à la France ; la France vend des citadines milieu de gamme à l'Allemagne.", cat:'vert',
+   just:"Même branche (automobile), mais gammes de qualité différentes : différenciation verticale."},
+  {id:'i3', text:"La France et l'Italie s'échangent des eaux minérales de goûts et de marques différents, à des prix proches.", cat:'horiz',
+   just:"Même branche, qualité comparable, mais variétés différentes : différenciation horizontale."},
+  {id:'i4', text:"L'Arabie saoudite exporte du pétrole et importe des automobiles.", cat:'inter',
+   just:"Branches différentes (énergie vs automobile), pays aux dotations très différentes : commerce inter-branche."},
+  {id:'i5', text:"La France vend du comté et du roquefort à l'Italie ; l'Italie vend du parmesan et du gorgonzola à la France, à des prix comparables.", cat:'horiz',
+   just:"Même branche (fromages), qualité comparable, mais variétés différentes : différenciation horizontale. L'Italie est d'ailleurs le premier fournisseur de fromages de la France."},
+  {id:'i6', text:"La France importe des montres suisses de luxe et exporte des montres d'entrée de gamme.", cat:'vert',
+   just:"Même branche (horlogerie), mais niveaux de gamme différents : différenciation verticale."},
+  {id:'i7', text:"Le Brésil exporte du soja et importe des avions.", cat:'inter',
+   just:"Branches différentes (agriculture vs aéronautique) : commerce inter-branche."},
+  {id:'i8', text:"L'Allemagne exporte des voitures électriques premium ; l'Espagne exporte des voitures compactes bon marché.", cat:'vert',
+   just:"Même branche (automobile), mais gammes différentes : différenciation verticale."}
+];
+
+var selected=null, placement={}, vu=false;
+
+function melanger(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+function makeCard(it){
+  var d=document.createElement('div');
+  d.className='item'; d.id='card-'+it.id; d.draggable=true;
+  d.innerHTML='<span class="verdict"></span><span class="txt">'+it.text+'</span><div class="just">'+it.just+'</div>';
+  d.addEventListener('click',function(e){ selectCard(it.id); e.stopPropagation(); });
+  d.addEventListener('dragstart',function(e){ e.dataTransfer.setData('text/plain',it.id); });
+  return d;
+}
+function selectCard(id){
+  if(selected===id){ selected=null; }
+  else { selected=id; }
+  document.querySelectorAll('.item').forEach(function(c){ c.classList.toggle('sel', c.id==='card-'+selected); });
+}
+function effacerVerdict(id){ var c=document.getElementById('card-'+id); c.classList.remove('ok','no'); if(!vu) c.classList.remove('show'); c.querySelector('.verdict').textContent=''; }
+function place(id, cat){
+  placement[id]=cat; effacerVerdict(id);
+  document.getElementById(cat).appendChild(document.getElementById('card-'+id));
+  selected=null;
+  document.querySelectorAll('.item').forEach(function(c){ c.classList.remove('sel'); });
+}
+function toPool(id){
+  delete placement[id]; effacerVerdict(id);
+  document.getElementById('pool').appendChild(document.getElementById('card-'+id));
+}
+
+// drag & drop
+function wireDrop(zone, cat){
+  zone.addEventListener('dragover',function(e){ e.preventDefault(); zone.closest('.col').classList.add('over'); });
+  zone.addEventListener('dragleave',function(){ zone.closest('.col').classList.remove('over'); });
+  zone.addEventListener('drop',function(e){ e.preventDefault(); zone.closest('.col').classList.remove('over');
+    var id=e.dataTransfer.getData('text/plain'); if(id) place(id,cat); });
+}
+['inter','horiz','vert'].forEach(function(cat){ wireDrop(document.getElementById(cat),cat); });
+// click fallback : cliquer une colonne place l'item sélectionné
+document.querySelectorAll('.col').forEach(function(col){
+  col.addEventListener('click',function(){ if(selected) place(selected, col.getAttribute('data-cat')); });
+});
+// cliquer le pool renvoie l'item sélectionné au pool
+document.getElementById('pool').addEventListener('click',function(){ if(selected) toPool(selected); selected=null;
+  document.querySelectorAll('.item').forEach(function(c){ c.classList.remove('sel'); }); });
+
+function check(){
+  var n=0, total=ITEMS.length, placed=0;
+  ITEMS.forEach(function(it){
+    var card=document.getElementById('card-'+it.id);
+    var v=card.querySelector('.verdict');
+    card.classList.remove('ok','no','show');
+    var p=placement[it.id];
+    if(!p){ v.textContent=''; return; }
+    placed++;
+    if(p===it.cat){ card.classList.add('ok'); v.textContent='✔'; v.style.color='#2e7d32'; n++; }
+    else { card.classList.add('no'); v.textContent='✗'; v.style.color='#c00000'; }
+    if(vu) card.classList.add('show');
+  });
+  var s=document.getElementById('score');
+  s.style.display='inline-block';
+  s.textContent='Score : '+n+' / '+total+(placed<total?'  ('+(total-placed)+' non classé'+((total-placed)>1?'s':'')+')':'');
+  var m=document.getElementById('msg');
+  if(n===total) m.textContent=vu?'Tout est juste, après avoir consulté la correction.':'Bravo, tout est juste ! Clique sur « Voir la correction » pour relire les justifications.';
+  else m.textContent=(placed<total?'Classe tous les échanges. ':'')+(placed-n>0?'Les échanges marqués ✗ sont mal classés : appuie dessus puis sur une autre colonne, et vérifie à nouveau. ':'')+'Tu peux aussi consulter la correction.';
+  document.getElementById('voir').style.display='inline-block';
+}
+function voirCorrection(){
+  vu=true;
+  ITEMS.forEach(function(it){ var c=document.getElementById('card-'+it.id); c.classList.add('show');
+    var j=c.querySelector('.just'); j.innerHTML=(placement[it.id]===it.cat?'':'<b>Réponse : '+NOMS[it.cat]+'.</b> ')+it.just; });
+  document.getElementById('voir').style.display='none';
+  document.getElementById('msg').textContent='La justification est affichée sous chaque échange. « Réinitialiser » relance l\'exercice dans un nouvel ordre.';
+}
+function reset(){
+  placement={}; selected=null; vu=false;
+  document.getElementById('voir').style.display='none'; document.getElementById('msg').textContent='';
+  var pool=document.getElementById('pool');
+  melanger(ITEMS).forEach(function(it){
+    var c=document.getElementById('card-'+it.id);
+    c.classList.remove('ok','no','show','sel'); c.querySelector('.verdict').textContent='';
+    c.querySelector('.just').innerHTML=it.just;
+    pool.appendChild(c);
+  });
+  document.getElementById('score').style.display='none';
+}
+
+// init
+(function(){
+  var pool=document.getElementById('pool');
+  melanger(ITEMS).forEach(function(it){ pool.appendChild(makeCard(it)); });
+})();
+</script>
+</body>
+</html>
