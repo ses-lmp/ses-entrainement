@@ -3,36 +3,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Réviser les SES - lycée Merleau Ponty</title>
+<title>Réviser les SES - Lycée Merleau Ponty</title>
+<meta name="description" content="Exercices d'entraînement et dossiers de révision en sciences économiques et sociales, de la seconde à la terminale. Corrigés automatiquement.">
+<meta name="theme-color" content="#0f2a47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E75B6'/%3E%3Cstop offset='1' stop-color='%236d4bd8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M15 47h8V33h-8zM28 47h8V23h-8zM41 47h8V15h-8z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
+  :root {
+    --fond: #f6f7fb; --surface: #ffffff; --surface2: #f1f4f9; --texte: #0f1b2d; --doux: #5a6678; --bord: rgba(15,27,45,.08);
+    --bleu: #1F4E79; --bleu2: #2E75B6;
+    --c-terminale: #2E75B6; --c2-terminale: #1F4E79;
+    --c-premiere: #6d4bd8;  --c2-premiere: #4a2fb0;
+    --c-seconde: #0f9d7a;   --c2-seconde: #0a6f57;
+    --c-savoir-faire: #e08a00; --c2-savoir-faire: #b86a00;
+    --ombre: 0 1px 2px rgba(15,27,45,.05), 0 8px 24px -8px rgba(15,27,45,.12);
+    --ombre-forte: 0 2px 4px rgba(15,27,45,.06), 0 20px 40px -12px rgba(15,27,45,.25);
+    --rayon: 18px;
+    --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #0b1220; --surface: #121b2c; --surface2: #18233a; --texte: #e8eef8; --doux: #9aa8bd; --bord: rgba(255,255,255,.08);
+      --ombre: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -8px rgba(0,0,0,.5); --ombre-forte: 0 20px 40px -12px rgba(0,0,0,.7); }
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #fafafa; line-height: 1.5; }
-  .page { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { color: #1F4E79; font-size: 1.7rem; margin: 0 0 4px; }
-  .intro { margin: 0 0 22px; color: #444; }
-  .niveau { background: #fff; border: 1px solid #d9d9d9; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
-  .niveau h2 { margin: 0; background: #1F4E79; color: #fff; font-size: 1.25rem; padding: 12px 16px; }
-  .niveau.vide h2 { background: #9aa9b8; }
-  .nb { font-size: 0.85rem; font-weight: normal; opacity: 0.85; margin-left: 6px; }
-  .bientot { margin: 0; padding: 12px 16px; color: #666; font-style: italic; }
-  .chapitre { padding: 12px 16px 4px; }
-  .chapitre h3 { margin: 0 0 8px; color: #2E75B6; font-size: 1.05rem; }
-  ul { list-style: none; margin: 0 0 8px; padding: 0; }
-  li a { display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px; background: #DDEBF7; color: #1F4E79; text-decoration: none; }
-  li a:hover { background: #c9def2; }
-  .t { display: block; font-weight: bold; }
-  .d { display: block; font-size: 0.9rem; color: #333; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--police); color: var(--texte); background: var(--fond); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  /* Fond animé : taches de couleur floues */
+  .halo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .halo i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; animation: flotte 18s ease-in-out infinite alternate; }
+  .halo i:nth-child(1) { width: 520px; height: 520px; background: #8fc1f2; top: -180px; left: -120px; }
+  .halo i:nth-child(2) { width: 440px; height: 440px; background: #b9a6ff; top: -120px; right: -140px; animation-delay: -6s; }
+  .halo i:nth-child(3) { width: 380px; height: 380px; background: #8fe3cc; top: 260px; left: 40%; opacity: .25; animation-delay: -12s; }
+  @media (prefers-color-scheme: dark) { .halo i { opacity: .18; } }
+  @keyframes flotte { to { transform: translate(40px, 30px) scale(1.08); } }
+
+  /* Barre du haut */
+  .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); background: color-mix(in srgb, var(--fond) 72%, transparent); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .topbar.ombre { border-bottom-color: var(--bord); }
+  .topbar-in { max-width: 1120px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--bleu2), #6d4bd8); display: grid; place-items: center; flex: none; box-shadow: 0 4px 12px -2px rgba(46,117,182,.5); }
+  .logo svg { width: 18px; height: 18px; }
+  .marque { font-weight: 700; letter-spacing: -.01em; font-size: .98rem; }
+  .marque span { color: var(--doux); font-weight: 500; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 30px; text-align: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600; color: var(--bleu2); background: var(--surface); border: 1px solid var(--bord); padding: 6px 14px 6px 8px; border-radius: 99px; box-shadow: var(--ombre); }
+  .badge b { background: linear-gradient(135deg, var(--bleu2), #6d4bd8); color: #fff; font-size: .72rem; padding: 2px 8px; border-radius: 99px; }
+  h1 { margin: 22px 0 14px; font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
+  h1 .grad { background: linear-gradient(100deg, var(--bleu) 0%, var(--bleu2) 35%, #6d4bd8 70%, #0f9d7a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { h1 .grad { background-image: linear-gradient(100deg, #7fb6ec, #a995ff 60%, #5fe0bd); } }
+  h1 .sous { display: block; font-size: .42em; letter-spacing: -.01em; font-weight: 600; color: var(--doux); margin-top: 10px; }
+  .intro { max-width: 560px; margin: 0 auto; color: var(--doux); font-size: 1.08rem; }
+
+  .stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .stat { background: var(--surface); border: 1px solid var(--bord); border-radius: 14px; padding: 10px 18px; box-shadow: var(--ombre); min-width: 110px; }
+  .stat b { display: block; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.1; }
+  .stat span { font-size: .8rem; color: var(--doux); }
+
+  /* Recherche + filtres */
+  .outils { position: sticky; top: 58px; z-index: 15; padding: 14px 0 12px; margin: 22px 0 10px; }
+  .outils::before { content: ""; position: absolute; inset: 0 -22px; background: color-mix(in srgb, var(--fond) 80%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; opacity: 0; transition: opacity .2s; }
+  .outils.colle::before { opacity: 1; }
+  .champ { position: relative; max-width: 640px; margin: 0 auto 14px; }
+  .champ svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--doux); }
+  .champ input { width: 100%; font: inherit; font-size: 1.02rem; color: var(--texte); padding: 15px 18px 15px 50px; border-radius: 99px; border: 1px solid var(--bord); background: var(--surface); box-shadow: var(--ombre); transition: box-shadow .2s, border-color .2s; }
+  .champ input::placeholder { color: var(--doux); }
+  .champ input:focus { outline: none; border-color: var(--bleu2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bleu2) 20%, transparent), var(--ombre); }
+  .pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .pill { font: inherit; font-size: .9rem; font-weight: 600; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--bord); background: var(--surface); color: var(--texte); cursor: pointer; transition: all .2s; }
+  .pill:hover { transform: translateY(-1px); box-shadow: var(--ombre); }
+  .pill.actif { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+  .pill[data-f="terminale"].actif { background: var(--c-terminale); border-color: var(--c-terminale); color: #fff; }
+  .pill[data-f="premiere"].actif { background: var(--c-premiere); border-color: var(--c-premiere); color: #fff; }
+  .pill[data-f="seconde"].actif { background: var(--c-seconde); border-color: var(--c-seconde); color: #fff; }
+  .pill[data-f="savoir-faire"].actif { background: var(--c-savoir-faire); border-color: var(--c-savoir-faire); color: #fff; }
+  .aucun { display: none; text-align: center; color: var(--doux); padding: 40px 10px; }
+
+  /* Niveaux */
+  .niveau { --c: var(--c-terminale); --c2: var(--c2-terminale); margin: 26px 0 56px; scroll-margin-top: 170px; }
+  #premiere { --c: var(--c-premiere); --c2: var(--c2-premiere); }
+  #seconde { --c: var(--c-seconde); --c2: var(--c2-seconde); }
+  #savoir-faire { --c: var(--c-savoir-faire); --c2: var(--c2-savoir-faire); }
+  .niveau h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 22px; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.03em; font-weight: 800; }
+  .niveau h2::before { content: ""; align-self: center; width: 14px; height: 14px; border-radius: 5px; background: linear-gradient(135deg, var(--c), var(--c2)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent); }
+  .nb { white-space: nowrap; font-size: .85rem; font-weight: 600; letter-spacing: 0; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: 4px 12px; border-radius: 99px; }
+
+  .chapitre { margin-bottom: 30px; }
+  .chapitre h3 { margin: 0 0 14px; font-size: 1.08rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; max-width: 820px; }
+  .chapitre h3 .num { display: block; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--c); margin-bottom: 4px; }
+
+  .chapitre ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .chapitre li a { position: relative; display: flex; flex-direction: column; height: 100%; padding: 20px 20px 18px; border-radius: var(--rayon); background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre); color: inherit; text-decoration: none; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s; overflow: hidden; }
+  .chapitre li a::before { content: ""; width: 42px; height: 42px; border-radius: 12px; margin-bottom: 14px; flex: none;
+    background: linear-gradient(135deg, var(--c), var(--c2));
+    -webkit-mask: var(--ico) center/22px no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: var(--ico) center/22px no-repeat exclude, linear-gradient(#000 0 0);
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3 8-8'/%3E%3Cpath d='M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9'/%3E%3C/svg%3E"); }
+  #savoir-faire .chapitre li a::before { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2'/%3E%3C/svg%3E"); }
+  .chapitre li a::after { content: "Commencer  →"; white-space: pre; margin-top: auto; padding-top: 14px; font-size: .86rem; font-weight: 700; color: var(--c); transition: letter-spacing .25s; }
+  .chapitre li a:hover, .chapitre li a:focus-visible { transform: translateY(-4px); box-shadow: var(--ombre-forte); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+  .chapitre li a:hover::after { letter-spacing: .02em; }
+  .chapitre li a:focus-visible { outline: 3px solid color-mix(in srgb, var(--c) 45%, transparent); outline-offset: 2px; }
+  .t { display: block; font-weight: 700; font-size: 1.04rem; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 6px; }
+  .d { display: block; font-size: .9rem; color: var(--doux); }
+
+  /* Dossier complet : grande carte mise en avant */
+  .chapitre li:has(a[href*="0-revision"]) { grid-column: 1 / -1; }
+  .chapitre li a[href*="0-revision"] { background: linear-gradient(120deg, var(--c2) 0%, var(--c) 55%, #6d4bd8 130%); color: #fff; border: none; padding: 26px 28px 24px 100px; min-height: 130px; }
+  .chapitre li a[href*="0-revision"]::before { position: absolute; left: 26px; top: 26px; width: 54px; height: 54px; border-radius: 16px; margin: 0; background: rgba(255,255,255,.18); -webkit-mask: none; mask: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 26px; }
+  .chapitre li a[href*="0-revision"] .t { font-size: 1.22rem; }
+  .chapitre li a[href*="0-revision"] .t::before { content: "Dossier complet"; display: table; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; background: rgba(255,255,255,.2); padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
+  .chapitre li a[href*="0-revision"] .d { color: rgba(255,255,255,.88); max-width: 720px; }
+  .chapitre li a[href*="0-revision"]::after { content: "Ouvrir le dossier  →"; color: #fff; }
+  .chapitre li a[href*="0-revision"]:hover { box-shadow: 0 24px 50px -14px color-mix(in srgb, var(--c) 70%, transparent); }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bientot { color: var(--doux); font-style: italic; }
+
+  /* Apparition au défilement */
+  .anim .chapitre li { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .anim .chapitre li.vu { opacity: 1; transform: none; }
+
+  footer { text-align: center; color: var(--doux); font-size: .85rem; padding: 20px 22px 44px; border-top: 1px solid var(--bord); margin-top: 20px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 36px 0 16px; }
+    .marque span { display: none; }
+    .outils { top: 58px; }
+    .chapitre ul { grid-template-columns: 1fr; }
+    .chapitre li a[href*="0-revision"] { padding: 22px 20px; }
+    .chapitre li a[href*="0-revision"]::before { position: static; margin-bottom: 14px; width: 46px; height: 46px; }
+    .stat { min-width: 0; padding: 8px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; }
+    .anim .chapitre li { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
-<div class="page">
-  <h1>Réviser les SES - lycée Merleau Ponty</h1>
-  <p class="intro">Choisis ton niveau puis le chapitre. Les exercices se corrigent automatiquement : tu peux les refaire autant de fois que tu veux.</p>
-<section class="niveau"><h2>Terminale <span class="nb">9 exercices</span></h2><div class="chapitre"><h3>Chapitre 1 : Quels sont les sources et les défis de la croissance économique ?</h3><ul><li><a href="terminale/ch01-croissance-economique/0-revision-chapitre-1-dossier.html"><span class="t">Réviser tout le chapitre : le dossier interactif</span><span class="d">Tout le chapitre en un seul dossier : simulateurs, graphiques, exercices corrigés, mécanismes à savoir expliquer, cartes de notions et 12 questions de synthèse.</span></a></li></ul></div><div class="chapitre"><h3>Chapitre 2 : Comment est structurée la société française actuelle ?</h3><ul><li><a href="terminale/ch02-structure-sociale/0-revision-chapitre-2-dossier.html"><span class="t">Réviser tout le chapitre : le dossier interactif</span><span class="d">Tout le chapitre en un seul dossier : graphiques, simulateur du niveau de vie, exercices corrigés, cartes de notions et 12 questions de synthèse.</span></a></li><li><a href="terminale/ch02-structure-sociale/causes-evolution-pcs.html"><span class="t">Attribuer les causes de l&#x27;évolution des PCS</span><span class="d">Pour chaque groupe socioprofessionnel, trouver s&#x27;il a progressé ou reculé, puis les causes de cette évolution : salarisation, tertiarisation, qualification, féminisation.</span></a></li><li><a href="terminale/ch02-structure-sociale/oa3-1-marx-ou-weber.html"><span class="t">Marx ou Weber ?</span><span class="d">Classer chaque affirmation dans la colonne du bon auteur : Karl Marx ou Max Weber.</span></a></li><li><a href="terminale/ch02-structure-sociale/oa3-2-affaiblissement-ou-persistance.html"><span class="t">Affaiblissement ou persistance des classes sociales ?</span><span class="d">Classer chaque argument du débat : affaiblissement ou persistance des classes sociales dans la France actuelle.</span></a></li></ul></div><div class="chapitre"><h3>Chapitre 3 : Quels sont les fondements du commerce international et de l&#x27;internationalisation de la production ?</h3><ul><li><a href="terminale/ch03-commerce-international/0-revision-chapitre-3-dossier.html"><span class="t">Réviser tout le chapitre : le dossier interactif</span><span class="d">Tout le chapitre en un seul dossier : simulateurs (Ricardo, taux de change), graphiques, exercices corrigés pour chaque objectif d&#x27;apprentissage et questions de synthèse.</span></a></li><li><a href="terminale/ch03-commerce-international/oa1-avantage-comparatif-pas-a-pas.html"><span class="t">Avantage comparatif : le raisonnement pas à pas</span><span class="d">L&#x27;exemple de Ricardo (drap et vin, Angleterre et Portugal) : calculer les coûts d&#x27;opportunité, trouver l&#x27;avantage comparatif et vérifier que les deux pays gagnent à l&#x27;échange.</span></a></li><li><a href="terminale/ch03-commerce-international/oa2-commerce-inter-intra-branche.html"><span class="t">Trier les échanges : inter-branche ou intra-branche ?</span><span class="d">Classer des échanges entre pays : commerce inter-branche, intra-branche par différenciation horizontale (variété) ou verticale (gamme).</span></a></li><li><a href="terminale/ch03-commerce-international/oa5-libre-echange-ou-protectionnisme.html"><span class="t">Libre-échange ou protectionnisme ? Trier les arguments</span><span class="d">Classer chaque argument du débat : plaide-t-il pour le libre-échange ou pour le protectionnisme ?</span></a></li></ul></div></section>
-<section class="niveau"><h2>Première <span class="nb">4 exercices</span></h2><div class="chapitre"><h3>Chapitre 2 : Comment un marché concurrentiel fonctionne-t-il ?</h3><ul><li><a href="premiere/ch02-marche-concurrentiel/1-structures-de-marche.html"><span class="t">Quelle structure de marché ?</span><span class="d">Pour chaque marché, regarde le nombre de vendeurs et le produit, puis choisis : concurrence, concurrence monopolistique, oligopole ou monopole. Une nouvelle série à chaque fois.</span></a></li><li><a href="premiere/ch02-marche-concurrentiel/2-lire-un-equilibre.html"><span class="t">Lire un équilibre de marché</span><span class="d">À partir d&#x27;un tableau d&#x27;offre et de demande : trouver le prix et la quantité d&#x27;équilibre, repérer un excès d&#x27;offre ou de demande, comprendre la pente des courbes. Des chiffres différents à chaque fois.</span></a></li><li><a href="premiere/ch02-marche-concurrentiel/3-deplacements-des-courbes.html"><span class="t">Déplacement de la courbe ou sur la courbe ?</span><span class="d">Un événement touche le marché de l&#x27;ail rose : quelle courbe se déplace, dans quel sens, et que deviennent le prix et la quantité d&#x27;équilibre ? Attention aux pièges : parfois, aucune courbe ne bouge.</span></a></li><li><a href="premiere/ch02-marche-concurrentiel/4-cout-marginal-et-prix.html"><span class="t">Combien produire ? Coût marginal et prix</span><span class="d">Comme Alain : calcule le coût marginal, trouve la quantité qui maximise le profit quand le prix est donné, calcule le profit, puis vois ce qui se passe quand le prix monte. Des chiffres différents à chaque fois.</span></a></li></ul></div></section>
-<section class="niveau"><h2>Seconde <span class="nb">4 exercices</span></h2><div class="chapitre"><h3>Chapitre 1 : Comment crée-t-on des richesses et comment les mesure-t-on ?</h3><ul><li><a href="seconde/ch01-creation-richesses/1-qui-produit-quoi.html"><span class="t">Bien ou service, marchand ou non marchand, qui produit ?</span><span class="d">Trois séries courtes, différentes à chaque tirage : bien ou service, production marchande ou non marchande, entreprise, administration ou économie sociale et solidaire.</span></a></li><li><a href="seconde/ch01-creation-richesses/2-combinaison-productive-cartes.html"><span class="t">Les éléments de la production</span><span class="d">Comme en classe avec les cartes : pour chaque élément, choisis travail, capital, consommations intermédiaires, technologie ou ressources naturelles. Une nouvelle série à chaque fois.</span></a></li><li><a href="seconde/ch01-creation-richesses/3-recette-de-la-production.html"><span class="t">La recette de la production</span><span class="d">Classe les éléments de plusieurs productions : travail, capital fixe, consommations intermédiaires, technologie, ressources naturelles.</span></a></li><li><a href="seconde/ch01-creation-richesses/ca-va-benefice.html"><span class="t">Calculer le CA, la valeur ajoutée et le bénéfice</span><span class="d">Générateur d&#x27;exercices : chiffre d&#x27;affaires, consommations intermédiaires, valeur ajoutée, bénéfice. Situations différentes à chaque tirage, correction détaillée.</span></a></li></ul></div></section>
-<section class="niveau"><h2>Savoir-faire statistiques <span class="nb">4 exercices</span></h2><div class="chapitre"><h3>Fiches outils</h3><ul><li><a href="terminale/sf-savoir-faire-statistiques/1-pourcentage-repartition.html"><span class="t">Fiche outil n°1 - Le pourcentage de répartition</span><span class="d">Calculer la part de chaque branche dans la valeur ajoutée et choisir la bonne phrase de lecture.</span></a></li><li><a href="terminale/sf-savoir-faire-statistiques/2-taux-de-variation.html"><span class="t">Fiche outil n°2 - Le taux de variation</span><span class="d">Calculer un taux de variation, le lire correctement et distinguer % et points de pourcentage.</span></a></li><li><a href="terminale/sf-savoir-faire-statistiques/3-coefficient-multiplicateur.html"><span class="t">Fiche outil n°3 - Le coefficient multiplicateur</span><span class="d">Calculer un coefficient multiplicateur et le convertir en taux de variation, dans les deux sens.</span></a></li><li><a href="terminale/sf-savoir-faire-statistiques/4-indices-simples.html"><span class="t">Fiche outil n°4 - Les indices simples</span><span class="d">Calculer des indices base 100, les lire et en déduire un taux de variation entre deux années.</span></a></li></ul></div></section>
+<div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 20h4v-7H4zM10 20h4V8h-4zM16 20h4V4h-4z"/></svg></div>
+    <div class="marque">SES <span>· Lycée Merleau Ponty</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge"><b>Nouveau</b> Dossiers de révision interactifs en Terminale</span>
+    <h1><span class="grad">Réviser les SES</span><span class="sr"> - </span><span class="sous">Lycée Merleau Ponty</span></h1>
+    <p class="intro">Choisis ton niveau puis le chapitre. Les exercices se corrigent automatiquement : tu peux les refaire autant de fois que tu veux.</p>
+    <div class="stats">
+      <div class="stat"><b id="total-ex">-</b><span>exercices</span></div>
+      <div class="stat"><b id="total-ch">-</b><span>chapitres</span></div>
+      <div class="stat"><b>3</b><span>niveaux</span></div>
+    </div>
+  </section>
+
+  <div class="outils" id="outils">
+    <div class="champ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="filtre" type="search" placeholder="Rechercher un exercice..." autocomplete="off" aria-label="Rechercher un exercice">
+    </div>
+    <div class="pills" role="group" aria-label="Filtrer par niveau">
+      <button type="button" class="pill actif" data-f="tout">Tout</button>
+      <button type="button" class="pill" data-f="terminale">Terminale</button>
+      <button type="button" class="pill" data-f="premiere">Première</button>
+      <button type="button" class="pill" data-f="seconde">Seconde</button>
+      <button type="button" class="pill" data-f="savoir-faire">Savoir-faire</button>
+    </div>
+  </div>
+  <p class="aucun" id="aucun">Aucun exercice ne correspond à ta recherche.</p>
+
+<div id="liste">
+<section class="niveau" id="terminale"><h2>Terminale <span class="nb">9 exercices</span></h2><div class="chapitre"><h3>Chapitre 1 : Quels sont les sources et les défis de la croissance économique ?</h3><ul><li><a href="terminale/ch01-croissance-economique/0-revision-chapitre-1-dossier.html"><span class="t">Réviser tout le chapitre : le dossier interactif</span><span class="d">Tout le chapitre en un seul dossier : simulateurs, graphiques, exercices corrigés, mécanismes à savoir expliquer, cartes de notions et 12 questions de synthèse.</span></a></li></ul></div><div class="chapitre"><h3>Chapitre 2 : Comment est structurée la société française actuelle ?</h3><ul><li><a href="terminale/ch02-structure-sociale/0-revision-chapitre-2-dossier.html"><span class="t">Réviser tout le chapitre : le dossier interactif</span><span class="d">Tout le chapitre en un seul dossier : graphiques, simulateur du niveau de vie, exercices corrigés, cartes de notions et 12 questions de synthèse.</span></a></li><li><a href="terminale/ch02-structure-sociale/causes-evolution-pcs.html"><span class="t">Attribuer les causes de l&#x27;évolution des PCS</span><span class="d">Pour chaque groupe socioprofessionnel, trouver s&#x27;il a progressé ou reculé, puis les causes de cette évolution : salarisation, tertiarisation, qualification, féminisation.</span></a></li><li><a href="terminale/ch02-structure-sociale/oa3-1-marx-ou-weber.html"><span class="t">Marx ou Weber ?</span><span class="d">Classer chaque affirmation dans la colonne du bon auteur : Karl Marx ou Max Weber.</span></a></li><li><a href="terminale/ch02-structure-sociale/oa3-2-affaiblissement-ou-persistance.html"><span class="t">Affaiblissement ou persistance des classes sociales ?</span><span class="d">Classer chaque argument du débat : affaiblissement ou persistance des classes sociales dans la France actuelle.</span></a></li></ul></div><div class="chapitre"><h3>Chapitre 3 : Quels sont les fondements du commerce international et de l&#x27;internationalisation de la production ?</h3><ul><li><a href="terminale/ch03-commerce-international/0-revision-chapitre-3-dossier.html"><span class="t">Réviser tout le chapitre : le dossier interactif</span><span class="d">Tout le chapitre en un seul dossier : simulateurs (Ricardo, taux de change), graphiques, exercices corrigés pour chaque objectif d&#x27;apprentissage et questions de synthèse.</span></a></li><li><a href="terminale/ch03-commerce-international/oa1-avantage-comparatif-pas-a-pas.html"><span class="t">Avantage comparatif : le raisonnement pas à pas</span><span class="d">L&#x27;exemple de Ricardo (drap et vin, Angleterre et Portugal) : calculer les coûts d&#x27;opportunité, trouver l&#x27;avantage comparatif et vérifier que les deux pays gagnent à l&#x27;échange.</span></a></li><li><a href="terminale/ch03-commerce-international/oa2-commerce-inter-intra-branche.html"><span class="t">Trier les échanges : inter-branche ou intra-branche ?</span><span class="d">Classer des échanges entre pays : commerce inter-branche, intra-branche par différenciation horizontale (variété) ou verticale (gamme).</span></a></li><li><a href="terminale/ch03-commerce-international/oa5-libre-echange-ou-protectionnisme.html"><span class="t">Libre-échange ou protectionnisme ? Trier les arguments</span><span class="d">Classer chaque argument du débat : plaide-t-il pour le libre-échange ou pour le protectionnisme ?</span></a></li></ul></div></section>
+<section class="niveau" id="premiere"><h2>Première <span class="nb">4 exercices</span></h2><div class="chapitre"><h3>Chapitre 2 : Comment un marché concurrentiel fonctionne-t-il ?</h3><ul><li><a href="premiere/ch02-marche-concurrentiel/1-structures-de-marche.html"><span class="t">Quelle structure de marché ?</span><span class="d">Pour chaque marché, regarde le nombre de vendeurs et le produit, puis choisis : concurrence, concurrence monopolistique, oligopole ou monopole. Une nouvelle série à chaque fois.</span></a></li><li><a href="premiere/ch02-marche-concurrentiel/2-lire-un-equilibre.html"><span class="t">Lire un équilibre de marché</span><span class="d">À partir d&#x27;un tableau d&#x27;offre et de demande : trouver le prix et la quantité d&#x27;équilibre, repérer un excès d&#x27;offre ou de demande, comprendre la pente des courbes. Des chiffres différents à chaque fois.</span></a></li><li><a href="premiere/ch02-marche-concurrentiel/3-deplacements-des-courbes.html"><span class="t">Déplacement de la courbe ou sur la courbe ?</span><span class="d">Un événement touche le marché de l&#x27;ail rose : quelle courbe se déplace, dans quel sens, et que deviennent le prix et la quantité d&#x27;équilibre ? Attention aux pièges : parfois, aucune courbe ne bouge.</span></a></li><li><a href="premiere/ch02-marche-concurrentiel/4-cout-marginal-et-prix.html"><span class="t">Combien produire ? Coût marginal et prix</span><span class="d">Comme Alain : calcule le coût marginal, trouve la quantité qui maximise le profit quand le prix est donné, calcule le profit, puis vois ce qui se passe quand le prix monte. Des chiffres différents à chaque fois.</span></a></li></ul></div></section>
+<section class="niveau" id="seconde"><h2>Seconde <span class="nb">4 exercices</span></h2><div class="chapitre"><h3>Chapitre 1 : Comment crée-t-on des richesses et comment les mesure-t-on ?</h3><ul><li><a href="seconde/ch01-creation-richesses/1-qui-produit-quoi.html"><span class="t">Bien ou service, marchand ou non marchand, qui produit ?</span><span class="d">Trois séries courtes, différentes à chaque tirage : bien ou service, production marchande ou non marchande, entreprise, administration ou économie sociale et solidaire.</span></a></li><li><a href="seconde/ch01-creation-richesses/2-combinaison-productive-cartes.html"><span class="t">Les éléments de la production</span><span class="d">Comme en classe avec les cartes : pour chaque élément, choisis travail, capital, consommations intermédiaires, technologie ou ressources naturelles. Une nouvelle série à chaque fois.</span></a></li><li><a href="seconde/ch01-creation-richesses/3-recette-de-la-production.html"><span class="t">La recette de la production</span><span class="d">Classe les éléments de plusieurs productions : travail, capital fixe, consommations intermédiaires, technologie, ressources naturelles.</span></a></li><li><a href="seconde/ch01-creation-richesses/ca-va-benefice.html"><span class="t">Calculer le CA, la valeur ajoutée et le bénéfice</span><span class="d">Générateur d&#x27;exercices : chiffre d&#x27;affaires, consommations intermédiaires, valeur ajoutée, bénéfice. Situations différentes à chaque tirage, correction détaillée.</span></a></li></ul></div></section>
+<section class="niveau" id="savoir-faire"><h2>Savoir-faire statistiques <span class="nb">4 exercices</span></h2><div class="chapitre"><h3>Fiches outils</h3><ul><li><a href="terminale/sf-savoir-faire-statistiques/1-pourcentage-repartition.html"><span class="t">Fiche outil n°1 - Le pourcentage de répartition</span><span class="d">Calculer la part de chaque branche dans la valeur ajoutée et choisir la bonne phrase de lecture.</span></a></li><li><a href="terminale/sf-savoir-faire-statistiques/2-taux-de-variation.html"><span class="t">Fiche outil n°2 - Le taux de variation</span><span class="d">Calculer un taux de variation, le lire correctement et distinguer % et points de pourcentage.</span></a></li><li><a href="terminale/sf-savoir-faire-statistiques/3-coefficient-multiplicateur.html"><span class="t">Fiche outil n°3 - Le coefficient multiplicateur</span><span class="d">Calculer un coefficient multiplicateur et le convertir en taux de variation, dans les deux sens.</span></a></li><li><a href="terminale/sf-savoir-faire-statistiques/4-indices-simples.html"><span class="t">Fiche outil n°4 - Les indices simples</span><span class="d">Calculer des indices base 100, les lire et en déduire un taux de variation entre deux années.</span></a></li></ul></div></section>
 </div>
+</main>
+
+<footer>Site d'entraînement des élèves de SES du Lycée Merleau Ponty</footer>
+
+<script>
+(function () {
+  // Badge "Chapitre n" et compteurs calculés automatiquement
+  document.querySelectorAll('.chapitre h3').forEach(function (h) {
+    var m = h.textContent.match(/^\s*(Chapitre\s+\d+)\s*:\s*(.*)$/);
+    if (m) { h.textContent = ''; var s = document.createElement('span'); s.className = 'num'; s.textContent = m[1]; h.appendChild(s); h.appendChild(document.createTextNode(m[2])); }
+  });
+  var total = 0;
+  document.querySelectorAll('.niveau').forEach(function (s) {
+    var n = s.querySelectorAll('li').length; total += n;
+    var nb = s.querySelector('.nb'); if (nb) nb.textContent = n + (n > 1 ? ' exercices' : ' exercice');
+  });
+  document.getElementById('total-ex').textContent = total;
+  document.getElementById('total-ch').textContent = document.querySelectorAll('.niveau:not(#savoir-faire) .chapitre').length;
+
+  // Recherche + filtre par niveau
+  var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  var input = document.getElementById('filtre'), aucun = document.getElementById('aucun'), niv = 'tout';
+  function filtrer() {
+    var q = norm(input.value.trim()), visibles = 0;
+    document.querySelectorAll('.niveau').forEach(function (s) {
+      var vs = 0;
+      if (niv === 'tout' || niv === s.id) {
+        s.querySelectorAll('.chapitre').forEach(function (c) {
+          var titre = norm(c.querySelector('h3').textContent), vc = 0;
+          c.querySelectorAll('li').forEach(function (li) {
+            var ok = !q || titre.indexOf(q) > -1 || norm(li.textContent).indexOf(q) > -1;
+            li.hidden = !ok; if (ok) { vc++; li.classList.add('vu'); }
+          });
+          c.hidden = vc === 0; vs += vc;
+        });
+      }
+      s.hidden = vs === 0; visibles += vs;
+    });
+    aucun.style.display = visibles ? 'none' : 'block';
+  }
+  input.addEventListener('input', filtrer);
+  document.querySelectorAll('.pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.pill').forEach(function (x) { x.classList.toggle('actif', x === b); });
+      niv = b.dataset.f; filtrer();
+      var cible = document.getElementById('outils');
+      if (cible.getBoundingClientRect().top > 80) window.scrollTo({ top: window.scrollY + cible.getBoundingClientRect().top - 58, behavior: 'smooth' });
+    });
+  });
+
+  // Barre du haut et barre de recherche qui prennent un fond au défilement
+  var top = document.getElementById('topbar'), outils = document.getElementById('outils');
+  function auDefil() { top.classList.toggle('ombre', window.scrollY > 8); outils.classList.toggle('colle', outils.getBoundingClientRect().top <= 59); }
+  window.addEventListener('scroll', auDefil, { passive: true }); auDefil();
+
+  // Apparition douce des cartes
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('liste').classList.add('anim');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e, i) { if (e.isIntersecting) { setTimeout(function () { e.target.classList.add('vu'); }, i * 60); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.chapitre li').forEach(function (li) { io.observe(li); });
+  }
+})();
+</script>
 <!-- Statistiques de visites (GoatCounter, sans cookies) -->
 <script data-goatcounter="https://ses-lmp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
