@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libre-échange ou protectionnisme ? Trier les arguments</title>
+<meta name="chapitre" content="Chapitre 3 : Quels sont les fondements du commerce international et de l'internationalisation de la production ?">
+<meta name="description" content="Classer chaque argument du débat : plaide-t-il pour le libre-échange ou pour le protectionnisme ?">
+<style>
+  :root{
+    --bleu:#1F4E79; --bleu2:#2E75B6; --bleufond:#DDEBF7;
+    --vert:#375623; --vertfond:#E2EFDA; --rouge:#C00000; --rougefond:#FBE4E1;
+    --jaune:#FFF2CC; --gris:#F2F2F2; --bord:#BFBFBF;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;margin:0;padding:16px;background:#fafbfc;line-height:1.45}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{color:var(--bleu);font-size:21px;margin:0 0 4px}
+  .sub{color:#555;font-size:14px;margin:0 0 12px}
+  .card{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:14px;margin-bottom:14px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+  .item{background:#fff;border:1px solid var(--bleu2);border-radius:8px;padding:8px 10px;font-size:13.5px;cursor:grab;max-width:100%;position:relative}
+  .item.sel{outline:3px solid #ffcf3f;background:#fffbe6}
+  .item .verdict{font-weight:bold;margin-right:5px}
+  .item .just{display:none;font-size:12.5px;color:#444;margin-top:5px}
+  .item.show .just{display:block}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .col{border:2px dashed var(--bord);border-radius:10px;padding:8px;min-height:120px;background:#fff}
+  .col.over{border-color:var(--bleu2);background:var(--bleufond)}
+  .col h3{margin:0 0 6px;font-size:13.5px;text-align:center;border-radius:6px;padding:6px}
+  .col.le h3{background:#DDEBF7;color:var(--bleu)}
+  .col.pr h3{background:#FFF2CC;color:#7F6000}
+  .col .drop{display:flex;flex-direction:column;gap:6px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  button{font-family:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bleu2);background:#fff;color:var(--bleu);padding:9px 14px;font-size:14px;font-weight:bold}
+  button.primary{background:var(--bleu2);color:#fff}
+  button.reset{border-color:var(--bord);color:#555}
+  .score{font-weight:bold;font-size:14px;padding:6px 12px;border-radius:14px;background:var(--vertfond);border:1px solid #A9D08E;color:var(--vert)}
+  .ok{border-color:#A9D08E !important;background:var(--vertfond) !important}
+  .no{border-color:var(--rouge) !important;background:var(--rougefond) !important}
+  .hint{font-size:12.5px;color:#666;margin-top:6px}
+  .retour{display:inline-block;margin-bottom:8px;color:var(--bleu2);text-decoration:none;font-size:14px}
+  .oa{background:var(--bleufond);border-left:5px solid var(--bleu);padding:8px 12px;margin:6px 0 12px;font-size:14px}
+  .msg{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14px;background:var(--jaune);border:1px solid #FFD966}
+  .msg:empty{display:none}
+  footer{font-size:12px;color:#777;text-align:center;margin-top:8px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="../../index.html">&larr; Tous les exercices</a>
+  <h1>Libre-échange ou protectionnisme ?</h1>
+  <div class="oa">Objectif d'apprentissage : comprendre les effets induits par le commerce international : gains moyens en termes de baisse de prix, réduction des inégalités entre pays, accroissement des inégalités de revenus au sein de chaque pays ; comprendre les termes du débat entre libre-échange et protectionnisme.</div>
+  <p class="sub">Glisse chaque argument dans la bonne colonne (ou, sur mobile : appuie sur un argument puis sur une colonne). Puis clique sur « Vérifier » : les erreurs s'affichent, tu peux les corriger avant de consulter la correction.</p>
+  <p class="sub"><b>Attention :</b> une critique du protectionnisme est un argument <b>pour le libre-échange</b>, et une critique du libre-échange est un argument <b>pour le protectionnisme</b>.</p>
+
+  <div class="card">
+    <div><b>Arguments à classer</b></div>
+    <div class="pool" id="pool"></div>
+    <p class="hint">Astuce : pour ressortir un argument d'une colonne, appuie dessus puis sur « Arguments à classer ».</p>
+  </div>
+
+  <div class="cols">
+    <div class="col le" data-cat="le"><h3>Arguments pour le libre-échange</h3><div class="drop" id="le"></div></div>
+    <div class="col pr" data-cat="pr"><h3>Arguments pour le protectionnisme</h3><div class="drop" id="pr"></div></div>
+  </div>
+
+  <div class="btns">
+    <button class="primary" onclick="check()">Vérifier</button>
+    <button id="voir" onclick="voirCorrection()" style="display:none">Voir la correction</button>
+    <button class="reset" onclick="reset()">Réinitialiser</button>
+    <span class="score" id="score" style="display:none"></span>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <footer>Outil pédagogique, SES Terminale, chapitre 3 « Commerce international », OA5. Aucune donnée n'est enregistrée.</footer>
+</div>
+
+<script>
+var NOMS = {le:'argument pour le libre-échange', pr:'argument pour le protectionnisme'};
+var ITEMS = [
+  {id:'a1', cat:'le', text:"Chaque pays se spécialise là où il détient un avantage comparatif : les facteurs de production sont utilisés plus efficacement.",
+   just:"C'est le gain d'efficacité mis en évidence par Ricardo : en se spécialisant selon leurs avantages comparatifs, les pays produisent davantage avec la même quantité de facteurs."},
+  {id:'a2', cat:'pr', text:"Il faut garder la maîtrise des productions stratégiques, car les approvisionnements étrangers peuvent être coupés en cas de conflit.",
+   just:"C'est l'argument de la sécurité nationale. Exemple : les États-Unis s'appuient sur la « section 232 » (une loi qui autorise des droits de douane au nom de la sécurité nationale) pour taxer l'acier et l'aluminium importés."},
+  {id:'a3', cat:'le', text:"L'extension des marchés permet aux firmes de produire en plus grande quantité et de réaliser des économies d'échelle.",
+   just:"En produisant davantage, les firmes abaissent leur coût moyen unitaire : les prix baissent et les consommateurs disposent d'une plus grande variété de produits."},
+  {id:'a4', cat:'pr', text:"Une industrie naissante doit être protégée temporairement, le temps de devenir compétitive face aux firmes déjà installées.",
+   just:"C'est le protectionnisme éducateur de Friedrich List (1841). La protection doit rester temporaire : elle est levée dès que l'industrie est compétitive."},
+  {id:'a5', cat:'le', text:"La concurrence internationale pousse les entreprises à innover pour rester compétitives.",
+   just:"C'est l'effet de la concurrence : elle stimule l'innovation et les gains de productivité, et favorise la diffusion des technologies."},
+  {id:'a6', cat:'pr', text:"Des concurrents étrangers massivement subventionnés par leur État vendent à des prix qui ne reflètent pas leurs coûts réels.",
+   just:"C'est l'argument de la concurrence déloyale. Exemple : en 2024, l'Union européenne a imposé des droits « compensateurs » sur les voitures électriques chinoises, jugées injustement subventionnées (les règles de l'OMC prévoient ce type de droits ; la Chine conteste la mesure devant l'OMC)."},
+  {id:'a7', cat:'le', text:"Un droit de douane fait payer le bien plus cher au consommateur, qui en consomme donc moins.",
+   just:"C'est une critique du protectionnisme, donc un argument pour le libre-échange : le consommateur perd du pouvoir d'achat, et cette perte dépasse en général ce que gagnent les producteurs protégés et l'État."},
+  {id:'a8', cat:'pr', text:"La protection permet de sauvegarder les emplois des secteurs concurrencés par les importations.",
+   just:"C'est l'argument de l'emploi. Limite : des emplois sont détruits ailleurs, notamment dans les entreprises qui utilisent des intrants importés devenus plus chers, ou qui subissent les représailles des autres pays."},
+  {id:'a9', cat:'le', text:"Si un pays taxe ses partenaires, ceux-ci ripostent en taxant ses propres exportations.",
+   just:"C'est une critique du protectionnisme : les représailles annulent les gains de la mesure. Exemple : après les droits européens sur ses voitures électriques, la Chine a taxé le cognac, le porc et des produits laitiers européens."},
+  {id:'a10', cat:'le', text:"Taxer les importations renchérit les intrants des entreprises nationales, qui perdent en compétitivité-prix.",
+   just:"C'est une critique du protectionnisme. Avec les chaînes de valeur mondiales, une partie des produits importés contient des composants fabriqués dans le pays qui les taxe : il pénalise sa propre production (Bellora et Fontagné, « L'arroseur arrosé », La Lettre du CEPII, 2019)."},
+  {id:'a11', cat:'pr', text:"Il faut pouvoir refuser les produits fabriqués selon des normes sanitaires ou environnementales moins exigeantes que les nôtres.",
+   just:"C'est l'argument de la protection des consommateurs et de l'environnement, souvent lié à celui de la concurrence déloyale : les producteurs nationaux respectent des normes coûteuses que leurs concurrents étrangers ne respectent pas. C'est l'idée des « clauses miroirs »."},
+  {id:'a12', cat:'le', text:"La baisse des prix des produits importés augmente le pouvoir d'achat des ménages.",
+   just:"C'est le gain moyen du commerce international. Exemple : selon la Banque de France (2018), les importations venues des pays à bas salaires depuis 1994 ont permis au ménage moyen d'économiser environ 1 000 € sur sa consommation de 2014."},
+  {id:'a13', cat:'pr', text:"La concurrence des pays à bas salaires fait baisser l'emploi et les revenus des travailleurs peu qualifiés des pays riches.",
+   just:"C'est l'argument des inégalités : l'ouverture accroît les inégalités de revenus au sein de chaque pays, car les gagnants (consommateurs, travailleurs qualifiés) ne sont pas les perdants. Réponse des partisans du libre-échange : mieux vaut compenser les perdants (formation, redistribution) que fermer les frontières."},
+  {id:'a14', cat:'le', text:"En s'insérant dans le commerce mondial, des pays émergents ont réduit une partie de leur retard de niveau de vie sur les pays riches.",
+   just:"C'est l'argument de la réduction des inégalités entre pays : l'ouverture a accompagné le rattrapage de pays comme la Chine ou la Corée du Sud."}
+];
+
+var selected=null, placement={}, vu=false;
+
+function melanger(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+function makeCard(it){
+  var d=document.createElement('div');
+  d.className='item'; d.id='card-'+it.id; d.draggable=true;
+  d.innerHTML='<span class="verdict"></span><span class="txt">'+it.text+'</span><div class="just">'+it.just+'</div>';
+  d.addEventListener('click',function(e){ selectCard(it.id); e.stopPropagation(); });
+  d.addEventListener('dragstart',function(e){ e.dataTransfer.setData('text/plain',it.id); });
+  return d;
+}
+function selectCard(id){
+  selected = (selected===id) ? null : id;
+  document.querySelectorAll('.item').forEach(function(c){ c.classList.toggle('sel', c.id==='card-'+selected); });
+}
+function effacerVerdict(id){ var c=document.getElementById('card-'+id); c.classList.remove('ok','no'); if(!vu) c.classList.remove('show'); c.querySelector('.verdict').textContent=''; }
+function place(id, cat){
+  placement[id]=cat; effacerVerdict(id);
+  document.getElementById(cat).appendChild(document.getElementById('card-'+id));
+  selected=null;
+  document.querySelectorAll('.item').forEach(function(c){ c.classList.remove('sel'); });
+}
+function toPool(id){
+  delete placement[id]; effacerVerdict(id);
+  document.getElementById('pool').appendChild(document.getElementById('card-'+id));
+}
+function wireDrop(zone, cat){
+  zone.addEventListener('dragover',function(e){ e.preventDefault(); zone.closest('.col').classList.add('over'); });
+  zone.addEventListener('dragleave',function(){ zone.closest('.col').classList.remove('over'); });
+  zone.addEventListener('drop',function(e){ e.preventDefault(); zone.closest('.col').classList.remove('over');
+    var id=e.dataTransfer.getData('text/plain'); if(id) place(id,cat); });
+}
+['le','pr'].forEach(function(cat){ wireDrop(document.getElementById(cat),cat); });
+document.querySelectorAll('.col').forEach(function(col){
+  col.addEventListener('click',function(){ if(selected) place(selected, col.getAttribute('data-cat')); });
+});
+document.getElementById('pool').addEventListener('click',function(){ if(selected) toPool(selected); selected=null;
+  document.querySelectorAll('.item').forEach(function(c){ c.classList.remove('sel'); }); });
+
+function check(){
+  var n=0, total=ITEMS.length, placed=0;
+  ITEMS.forEach(function(it){
+    var card=document.getElementById('card-'+it.id);
+    var v=card.querySelector('.verdict');
+    card.classList.remove('ok','no','show');
+    var p=placement[it.id];
+    if(!p){ v.textContent=''; return; }
+    placed++;
+    if(p===it.cat){ card.classList.add('ok'); v.textContent='✔'; v.style.color='#2e7d32'; n++; }
+    else { card.classList.add('no'); v.textContent='✗'; v.style.color='#c00000'; }
+    if(vu) card.classList.add('show');
+  });
+  var s=document.getElementById('score');
+  s.style.display='inline-block';
+  s.textContent='Score : '+n+' / '+total+(placed<total?'  ('+(total-placed)+' non classé'+((total-placed)>1?'s':'')+')':'');
+  var m=document.getElementById('msg');
+  if(n===total) m.textContent=vu?'Tout est juste, après avoir consulté la correction.':'Bravo, tout est juste ! Clique sur « Voir la correction » pour relire les justifications.';
+  else m.textContent=(placed<total?'Classe tous les arguments. ':'')+(placed-n>0?'Les arguments marqués ✗ sont mal classés : appuie dessus puis sur l\'autre colonne, et vérifie à nouveau. Piège fréquent : une critique du protectionnisme (prix plus élevés, représailles, intrants plus chers) plaide pour le libre-échange. ':'')+'Tu peux aussi consulter la correction.';
+  document.getElementById('voir').style.display='inline-block';
+}
+function voirCorrection(){
+  vu=true;
+  ITEMS.forEach(function(it){ var c=document.getElementById('card-'+it.id); c.classList.add('show');
+    var j=c.querySelector('.just'); j.innerHTML=(placement[it.id]===it.cat?'':'<b>Réponse : '+NOMS[it.cat]+'.</b> ')+it.just; });
+  document.getElementById('voir').style.display='none';
+  document.getElementById('msg').textContent='La justification est affichée sous chaque argument. « Réinitialiser » relance l\'exercice dans un nouvel ordre.';
+}
+function reset(){
+  placement={}; selected=null; vu=false;
+  document.getElementById('voir').style.display='none'; document.getElementById('msg').textContent='';
+  var pool=document.getElementById('pool');
+  melanger(ITEMS).forEach(function(it){
+    var c=document.getElementById('card-'+it.id);
+    c.classList.remove('ok','no','show','sel'); c.querySelector('.verdict').textContent='';
+    c.querySelector('.just').innerHTML=it.just;
+    pool.appendChild(c);
+  });
+  document.getElementById('score').style.display='none';
+}
+(function(){
+  var pool=document.getElementById('pool');
+  melanger(ITEMS).forEach(function(it){ pool.appendChild(makeCard(it)); });
+})();
+</script>
+</body>
+</html>
